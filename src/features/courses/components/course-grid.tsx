@@ -80,7 +80,17 @@ export const CourseGrid = ({ courses, isPending, meta }: Props) => {
                                     </div>
 
                                     <div className="space-y-2">
-                                        <h3 className="line-clamp-2 text-lg font-semibold leading-tight">{course.title}</h3>
+                                        <h3 className="line-clamp-2 text-lg font-semibold leading-tight">
+                                            <Link
+                                                to="/admin/courses/$slug"
+                                                params={{ slug: course.slug }}
+                                                search={coursesSearch}
+                                                preload="intent"
+                                                className="hover:text-primary hover:underline"
+                                            >
+                                                {course.title}
+                                            </Link>
+                                        </h3>
                                         <p className="line-clamp-2 text-sm text-muted-foreground">{course.summary}</p>
                                     </div>
 
@@ -107,13 +117,13 @@ export const CourseGrid = ({ courses, isPending, meta }: Props) => {
                                     </div>
                                     <div className="flex gap-2">
                                         <Button asChild variant="outline" size="sm">
-                                            <Link to="/admin/courses/$slug/content" params={{ slug: course.slug }} search={coursesSearch}>
+                                            <Link to="/admin/courses/$slug/content" params={{ slug: course.slug }} search={coursesSearch} preload="intent">
                                                 <PlayCircleIcon className="size-4" />
                                                 Clases
                                             </Link>
                                         </Button>
                                         <Button asChild variant="outline" size="sm">
-                                            <Link to="/admin/courses/$slug/edit" params={{ slug: course.slug }} search={coursesSearch}>
+                                            <Link to="/admin/courses/$slug/edit" params={{ slug: course.slug }} search={coursesSearch} preload="intent">
                                                 <PencilIcon className="size-4" />
                                                 Editar
                                             </Link>

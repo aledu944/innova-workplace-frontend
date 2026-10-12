@@ -16,6 +16,8 @@ interface DataTableProps<TData> {
     columns: ColumnDef<TData, any>[];
     meta?: PaginationMeta | undefined;
     actions: React.ReactNode;
+    searchPlaceholder?: string;
+    showStatusFilter?: boolean;
 }
 
 export function DataTable<TData>({
@@ -25,6 +27,8 @@ export function DataTable<TData>({
     data,
     meta,
     isLoading,
+    searchPlaceholder,
+    showStatusFilter,
 }: DataTableProps<TData>) {
     const [sorting, setSorting] = useState<SortingState>([]);
     const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -57,6 +61,8 @@ export function DataTable<TData>({
                 <div className="flex flex-row items-center gap-4">
                     <DataTableFilters
                         table={table}
+                        searchPlaceholder={searchPlaceholder}
+                        showStatusFilter={showStatusFilter}
                     />
                     {actions}
                 </div>
@@ -89,7 +95,7 @@ export function DataTable<TData>({
                             ) : (
                                 <TableRow className="h-4">
                                     <TableCell colSpan={columns.length || 1} className="">
-                                        {isLoading ? "Cargando..." : "No results."}
+                                        {isLoading ? "Cargando..." : "No hay resultados."}
                                     </TableCell>
                                 </TableRow>
                             )}

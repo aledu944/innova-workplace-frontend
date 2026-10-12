@@ -2,7 +2,9 @@
 import { type ColumnDef } from "@tanstack/react-table";
 
 import type { Student } from "../../entities/student.entity";
+import { Link } from "@tanstack/react-router";
 import { formatDate } from "#/shared/helpers";
+import { DEFAULT_LIST_SEARCH } from "#/shared/constants";
 
 export const columns: ColumnDef<Student, any>[] = [
     {
@@ -15,8 +17,16 @@ export const columns: ColumnDef<Student, any>[] = [
             const student = row.original;
             return (
                 <div className="flex flex-col">
-                    <span>{student.name}</span>
-                    <span className="text-muted-foreground">{student.lastName}</span>
+                    <Link
+                        to="/admin/students/$studentId"
+                        params={{ studentId: student.id }}
+                        search={DEFAULT_LIST_SEARCH}
+                        preload="intent"
+                        className="font-medium hover:text-primary hover:underline"
+                    >
+                        {student.name} {student.lastName}
+                    </Link>
+                    <span className="text-xs text-muted-foreground">Ver panel del estudiante</span>
                 </div>
             );
         }

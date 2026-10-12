@@ -1,7 +1,9 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import type { Enrollment } from "../../entities/enrollment.entity";
 import { Badge } from "@/shared/components/ui/badge";
+import { Link } from "@tanstack/react-router";
 import { formatDate, formatPaymentMethod } from "@/shared/helpers";
+import { DEFAULT_LIST_SEARCH } from "@/shared/constants";
 import { EnrollmentDropdownAcitons } from "./enrollment-dropdown-acitons";
 
 export const columns: ColumnDef<Enrollment, any>[] = [
@@ -14,9 +16,15 @@ export const columns: ColumnDef<Enrollment, any>[] = [
             const enrollment = row.original;
             return (
                 <div className="flex flex-col text-xs">
-                    <span className="text-xs font-medium">
-                        {enrollment.student.name}
-                    </span>
+                    <Link
+                        to="/admin/students/$studentId"
+                        params={{ studentId: enrollment.student.id }}
+                        search={DEFAULT_LIST_SEARCH}
+                        preload="intent"
+                        className="text-xs font-medium hover:text-primary hover:underline"
+                    >
+                        {enrollment.student.name} {enrollment.student.lastName}
+                    </Link>
                     <span className="text-muted-foreground">{enrollment.student.email} </span>
                 </div>
             );
