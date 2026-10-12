@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "skills": {
+    "build-screaming-frontend-features": {
+      "source": "skills.sh",
+      "sourceUrl": "https://skills.sh/p/ltqEROyOSEc6DmyU",
+      "sourceType": "well-known",
+      "computedHash": "c7908c1b150c0afcb9d3743c9f9f62376169a97fcd6f482f345cfcbbbefa7068",
+      "wellKnownDigest": "sha256:9502635f05ff610f13e8aefb41f8696a126c20b93cdb18d8e846e413c0652df7"
+    }
+  }
+}
