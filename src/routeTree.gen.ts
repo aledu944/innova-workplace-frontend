@@ -18,6 +18,7 @@ import { Route as AdminDashboardIndexRouteImport } from './routes/admin/dashboar
 import { Route as AdminCoursesIndexRouteImport } from './routes/admin/courses/index'
 import { Route as AdminCoursesNewRouteImport } from './routes/admin/courses/new'
 import { Route as AdminCoursesSlugEditRouteImport } from './routes/admin/courses/$slug/edit'
+import { Route as AdminCoursesSlugContentRouteImport } from './routes/admin/courses/$slug/content'
 
 const AdminRouteRoute = AdminRouteRouteImport.update({
   id: '/admin',
@@ -64,6 +65,11 @@ const AdminCoursesSlugEditRoute = AdminCoursesSlugEditRouteImport.update({
   path: '/courses/$slug/edit',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminCoursesSlugContentRoute = AdminCoursesSlugContentRouteImport.update({
+  id: '/courses/$slug/content',
+  path: '/courses/$slug/content',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/admin/dashboard/': typeof AdminDashboardIndexRoute
   '/admin/enrollments/': typeof AdminEnrollmentsIndexRoute
   '/admin/students/': typeof AdminStudentsIndexRoute
+  '/admin/courses/$slug/content': typeof AdminCoursesSlugContentRoute
   '/admin/courses/$slug/edit': typeof AdminCoursesSlugEditRoute
 }
 export interface FileRoutesByTo {
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/admin/dashboard': typeof AdminDashboardIndexRoute
   '/admin/enrollments': typeof AdminEnrollmentsIndexRoute
   '/admin/students': typeof AdminStudentsIndexRoute
+  '/admin/courses/$slug/content': typeof AdminCoursesSlugContentRoute
   '/admin/courses/$slug/edit': typeof AdminCoursesSlugEditRoute
 }
 export interface FileRoutesById {
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/admin/dashboard/': typeof AdminDashboardIndexRoute
   '/admin/enrollments/': typeof AdminEnrollmentsIndexRoute
   '/admin/students/': typeof AdminStudentsIndexRoute
+  '/admin/courses/$slug/content': typeof AdminCoursesSlugContentRoute
   '/admin/courses/$slug/edit': typeof AdminCoursesSlugEditRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/admin/dashboard/'
     | '/admin/enrollments/'
     | '/admin/students/'
+    | '/admin/courses/$slug/content'
     | '/admin/courses/$slug/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/admin/dashboard'
     | '/admin/enrollments'
     | '/admin/students'
+    | '/admin/courses/$slug/content'
     | '/admin/courses/$slug/edit'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/admin/dashboard/'
     | '/admin/enrollments/'
     | '/admin/students/'
+    | '/admin/courses/$slug/content'
     | '/admin/courses/$slug/edit'
   fileRoutesById: FileRoutesById
 }
@@ -206,6 +218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCoursesSlugEditRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/courses/$slug/content': {
+      id: '/admin/courses/$slug/content'
+      path: '/courses/$slug/content'
+      fullPath: '/admin/courses/$slug/content'
+      preLoaderRoute: typeof AdminCoursesSlugContentRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
   }
 }
 
@@ -215,6 +234,7 @@ interface AdminRouteRouteChildren {
   AdminDashboardIndexRoute: typeof AdminDashboardIndexRoute
   AdminEnrollmentsIndexRoute: typeof AdminEnrollmentsIndexRoute
   AdminStudentsIndexRoute: typeof AdminStudentsIndexRoute
+  AdminCoursesSlugContentRoute: typeof AdminCoursesSlugContentRoute
   AdminCoursesSlugEditRoute: typeof AdminCoursesSlugEditRoute
 }
 
@@ -224,6 +244,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminDashboardIndexRoute: AdminDashboardIndexRoute,
   AdminEnrollmentsIndexRoute: AdminEnrollmentsIndexRoute,
   AdminStudentsIndexRoute: AdminStudentsIndexRoute,
+  AdminCoursesSlugContentRoute: AdminCoursesSlugContentRoute,
   AdminCoursesSlugEditRoute: AdminCoursesSlugEditRoute,
 }
 

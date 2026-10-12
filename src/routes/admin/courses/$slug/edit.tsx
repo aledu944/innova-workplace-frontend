@@ -39,6 +39,11 @@ function RouteComponent() {
                             Actualiza la información, el instructor y el contenido de {course.title}.
                         </p>
                     </div>
+                    <Button asChild variant="outline" size="sm" className="w-fit">
+                        <Link to="/admin/courses/$slug/content" params={{ slug: course.slug }} search={coursesSearch}>
+                            Gestionar clases
+                        </Link>
+                    </Button>
                 </div>
             </header>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { Link } from "@tanstack/react-router";
-import { BookOpenIcon, CalendarIcon, ClockIcon, ImageIcon, PencilIcon, PlusIcon, UsersIcon } from "lucide-react";
+import { BookOpenIcon, CalendarIcon, ClockIcon, ImageIcon, PencilIcon, PlayCircleIcon, PlusIcon, UsersIcon } from "lucide-react";
 
 import type { Course } from "../entities/course.entity";
 
@@ -105,12 +105,20 @@ export const CourseGrid = ({ courses, isPending, meta }: Props) => {
                                         <p className="text-xs text-muted-foreground">Precio</p>
                                         <p className="text-lg font-bold">{formatPrice(course)}</p>
                                     </div>
-                                    <Button asChild variant="outline" size="sm">
-                                        <Link to="/admin/courses/$slug/edit" params={{ slug: course.slug }} search={coursesSearch}>
-                                            <PencilIcon className="size-4" />
-                                            Editar
-                                        </Link>
-                                    </Button>
+                                    <div className="flex gap-2">
+                                        <Button asChild variant="outline" size="sm">
+                                            <Link to="/admin/courses/$slug/content" params={{ slug: course.slug }} search={coursesSearch}>
+                                                <PlayCircleIcon className="size-4" />
+                                                Clases
+                                            </Link>
+                                        </Button>
+                                        <Button asChild variant="outline" size="sm">
+                                            <Link to="/admin/courses/$slug/edit" params={{ slug: course.slug }} search={coursesSearch}>
+                                                <PencilIcon className="size-4" />
+                                                Editar
+                                            </Link>
+                                        </Button>
+                                    </div>
                                 </CardFooter>
                             </article>
                         ))}
