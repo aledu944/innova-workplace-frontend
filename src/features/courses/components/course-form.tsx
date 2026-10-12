@@ -23,6 +23,7 @@ import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/components/ui/select";
 import { Spinner } from "@/shared/components/ui/spinner";
+import { Switch } from "@/shared/components/ui/switch";
 import { Textarea } from "@/shared/components/ui/textarea";
 import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
 
@@ -315,17 +316,15 @@ export function CourseForm<T extends CourseFormInput>({
                         name={"isActive" as Path<T>}
                         control={form.control}
                         render={({ field, fieldState }) => (
-                            <Field data-invalid={fieldState.invalid}>
-                                <FieldLabel htmlFor={field.name}>Estado</FieldLabel>
-                                <Select onValueChange={(value) => field.onChange(value === "true")} value={String(field.value)}>
-                                    <SelectTrigger id={field.name} className="w-full">
-                                        <SelectValue placeholder="Estado" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectItem value="true">Activo</SelectItem>
-                                        <SelectItem value="false">Inactivo</SelectItem>
-                                    </SelectContent>
-                                </Select>
+                            <Field orientation="horizontal" data-invalid={fieldState.invalid}>
+                                <Switch
+                                    id={field.name}
+                                    checked={Boolean(field.value)}
+                                    onCheckedChange={field.onChange}
+                                    onBlur={field.onBlur}
+                                    aria-invalid={fieldState.invalid}
+                                />
+                                <FieldLabel htmlFor={field.name}>{field.value ? "Curso activo" : "Curso inactivo"}</FieldLabel>
                                 {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                             </Field>
                         )}
@@ -335,17 +334,15 @@ export function CourseForm<T extends CourseFormInput>({
                         name={"openRegistrations" as Path<T>}
                         control={form.control}
                         render={({ field, fieldState }) => (
-                            <Field data-invalid={fieldState.invalid}>
-                                <FieldLabel htmlFor={field.name}>Inscripciones</FieldLabel>
-                                <Select onValueChange={(value) => field.onChange(value === "true")} value={String(field.value)}>
-                                    <SelectTrigger id={field.name} className="w-full">
-                                        <SelectValue placeholder="Inscripciones" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectItem value="true">Abiertas</SelectItem>
-                                        <SelectItem value="false">Cerradas</SelectItem>
-                                    </SelectContent>
-                                </Select>
+                            <Field orientation="horizontal" data-invalid={fieldState.invalid}>
+                                <Switch
+                                    id={field.name}
+                                    checked={Boolean(field.value)}
+                                    onCheckedChange={field.onChange}
+                                    onBlur={field.onBlur}
+                                    aria-invalid={fieldState.invalid}
+                                />
+                                <FieldLabel htmlFor={field.name}>{field.value ? "Inscripciones abiertas" : "Inscripciones cerradas"}</FieldLabel>
                                 {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                             </Field>
                         )}
@@ -368,9 +365,12 @@ export function CourseForm<T extends CourseFormInput>({
                         control={form.control}
                         render={({ field, fieldState }) => (
                             <Field data-invalid={fieldState.invalid}>
+                                <FieldLabel htmlFor={field.name}>Instructor</FieldLabel>
                                 <InstructorCombobox
+                                    id={field.name}
                                     value={getTextValue(field.value)}
                                     onValueChange={field.onChange}
+                                    invalid={fieldState.invalid}
                                 />
                                 {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                             </Field>

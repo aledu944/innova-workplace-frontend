@@ -4,11 +4,11 @@ import { useState } from "react";
 import { ArrowDownIcon, ArrowUpIcon, CheckIcon, PencilIcon, PlusIcon, Trash2Icon, VideoIcon, XIcon } from "lucide-react";
 
 import type { CourseLesson, CourseSection } from "../entities/course-content.entity";
+import { SectionTitleForm } from "./section-title-form";
 
 import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
 import { Card, CardContent } from "@/shared/components/ui/card";
-import { Input } from "@/shared/components/ui/input";
 
 interface Props {
     section: CourseSection;
@@ -35,42 +35,39 @@ export const SectionCard = ({
     onMoveLesson,
     onDeleteLesson,
 }: Props) => {
-    const [title, setTitle] = useState<string | null>(null);
-    const isRenaming = title !== null;
-
-    const saveTitle = async () => {
-        if (!title?.trim()) return;
-        await onRename(title.trim());
-        setTitle(null);
-    };
+    const [isRenaming, setIsRenaming] = useState(false);
 
     return (
         <Card>
             <CardContent className="space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
                     {isRenaming ? (
-                        <>
-                            <Input
-                                value={title}
-                                onChange={(e) => setTitle(e.target.value)}
-                                onKeyDown={(e) => e.key === "Enter" && saveTitle()}
-                                aria-label="Título de la sección"
-                                className="max-w-sm"
-                                autoFocus
-                            />
-                            <Button size="icon" variant="ghost" aria-label="Guardar título" onClick={saveTitle}>
-                                <CheckIcon className="size-4" />
-                            </Button>
-                            <Button size="icon" variant="ghost" aria-label="Cancelar" onClick={() => setTitle(null)}>
-                                <XIcon className="size-4" />
-                            </Button>
-                        </>
+                        <SectionTitleForm
+                            label="Título de la sección"
+                            defaultTitle={section.title}
+                            autoFocus
+                            onSubmit={async ({ title }) => {
+                                await onRename(title);
+                                setIsRenaming(false);
+                            }}
+                        >
+                            {({ isSubmitting }) => (
+                                <>
+                                    <Button size="icon" variant="ghost" type="submit" aria-label="Guardar título" disabled={isSubmitting}>
+                                        <CheckIcon className="size-4" />
+                                    </Button>
+                                    <Button size="icon" variant="ghost" type="button" aria-label="Cancelar" onClick={() => setIsRenaming(false)}>
+                                        <XIcon className="size-4" />
+                                    </Button>
+                                </>
+                            )}
+                        </SectionTitleForm>
                     ) : (
                         <>
                             <h3 className="text-base font-semibold">
                                 {index + 1}. {section.title}
                             </h3>
-                            <Button size="icon" variant="ghost" aria-label="Renombrar sección" onClick={() => setTitle(section.title)}>
+                            <Button size="icon" variant="ghost" aria-label="Renombrar sección" onClick={() => setIsRenaming(true)}>
                                 <PencilIcon className="size-4" />
                             </Button>
                         </>

@@ -5,7 +5,7 @@ import { enrollmentCreateSchema } from "../schema";
 
 
 export const createEnrollment = createServerFn({ method: 'POST' })
-    .inputValidator(enrollmentCreateSchema)
+    .validator(enrollmentCreateSchema)
     .handler(
         async ({ data: enrollment }) => {
 

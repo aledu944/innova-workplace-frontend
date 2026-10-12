@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
-import { useMutation } from "@tanstack/react-query";
-import { useRouter } from "@tanstack/react-router";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 
+import { courseContentQueries } from "../queries/course-content.queries";
 import type { CourseContent } from "../entities/course-content.entity";
 import { resourcesSchema, type ResourcesInput } from "../schema";
 import { createLesson, deleteLesson, reorderLessons, updateLesson } from "../server/lesson-actions";
@@ -36,13 +36,14 @@ export const moveId = (ids: string[], index: number, direction: -1 | 1) => {
     return next;
 };
 
-/** Mutación que avisa con toast y recarga el loader de la ruta. */
+/** Mutación que avisa con toast e invalida solo el contenido del curso. */
 const useAction = <TInput>(
+    courseId: string,
     mutationFn: (options: { data: TInput }) => Promise<ActionResult>,
     mutationKey: string,
     onDone?: () => void,
 ) => {
-    const router = useRouter();
+    const queryClient = useQueryClient();
 
     return useMutation({
         mutationFn,
@@ -54,7 +55,7 @@ const useAction = <TInput>(
             }
 
             toast.success(data.message);
-            await router.invalidate();
+            await queryClient.invalidateQueries(courseContentQueries.detail(courseId));
             onDone?.();
         },
     });
@@ -70,15 +71,15 @@ export const useCourseContent = (content: CourseContent) => {
         resourcesForm.reset(toResourcesInput(content));
     }, [content, resourcesForm]);
 
-    const saveResources = useAction(updateResources, "update-course-resources");
-    const addSection = useAction(createSection, "create-course-section");
-    const renameSection = useAction(updateSection, "update-course-section");
-    const removeSection = useAction(deleteSection, "delete-course-section");
-    const moveSections = useAction(reorderSections, "reorder-course-sections");
-    const addLesson = useAction(createLesson, "create-course-lesson");
-    const editLesson = useAction(updateLesson, "update-course-lesson");
-    const removeLesson = useAction(deleteLesson, "delete-course-lesson");
-    const moveLessons = useAction(reorderLessons, "reorder-course-lessons");
+    const saveResources = useAction(content.id, updateResources, "update-course-resources");
+    const addSection = useAction(content.id, createSection, "create-course-section");
+    const renameSection = useAction(content.id, updateSection, "update-course-section");
+    const removeSection = useAction(content.id, deleteSection, "delete-course-section");
+    const moveSections = useAction(content.id, reorderSections, "reorder-course-sections");
+    const addLesson = useAction(content.id, createLesson, "create-course-lesson");
+    const editLesson = useAction(content.id, updateLesson, "update-course-lesson");
+    const removeLesson = useAction(content.id, deleteLesson, "delete-course-lesson");
+    const moveLessons = useAction(content.id, reorderLessons, "reorder-course-lessons");
 
     const handleSaveResources = resourcesForm.handleSubmit((values) =>
         saveResources.mutateAsync({ data: { ...values, courseId: content.id } }),

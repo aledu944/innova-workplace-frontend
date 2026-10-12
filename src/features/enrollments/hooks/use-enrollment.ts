@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { useRouter } from "@tanstack/react-router";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+import { dashboardQueries } from "@/features/dashboard/queries/dashboard.queries";
+import { enrollmentsQueries } from "../queries/enrollments.queries";
 import { enrollmentCreateSchema } from "../schema";
 import { PaymentMethod } from "../types/payment-methods.enum";
 import { createEnrollment } from "../server/create-enrollment";
@@ -18,7 +19,7 @@ const getDefaultEnrollmentValues = () => ({
 
 export const useEnrollment = () => {
 
-    const router = useRouter();
+    const queryClient = useQueryClient();
     const [isOpenModal, setIsOpenModal] = useState(false);
 
     // ======== FORMS ==========
@@ -48,7 +49,10 @@ export const useEnrollment = () => {
 
             createForm.reset(getDefaultEnrollmentValues());
             toast.success("Inscripción creada exitosamente");
-            await router.invalidate({ sync: true });
+            await Promise.all([
+                queryClient.invalidateQueries({ queryKey: enrollmentsQueries.all }),
+                queryClient.invalidateQueries({ queryKey: dashboardQueries.all }),
+            ]);
             setIsOpenModal(false);
         },
     })

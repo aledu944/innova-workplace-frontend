@@ -13,6 +13,7 @@ export interface Enrollment {
         id: string;
         email: string;
         name: string;
+        lastName?: string;
     };
     
     course: {

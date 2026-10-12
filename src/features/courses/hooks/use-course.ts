@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 
+import { dashboardQueries } from "@/features/dashboard/queries/dashboard.queries";
+import { coursesQueries } from "../queries/courses.queries";
 import type { Course } from "../entities/course.entity";
 import { createCourse } from "../server/create-course";
 import { updateCourse } from "../server/update-course";
@@ -88,6 +90,7 @@ export const getCourseDateTimeLocalValue = (date: Date) => toDateTimeLocalValue(
 
 export const useCourse = (course?: Course, options: UseCourseOptions = {}) => {
     const router = useRouter();
+    const queryClient = useQueryClient();
     const [isOpenModal, setIsOpenModal] = useState(false);
     const [isUploadingImage, setIsUploadingImage] = useState(false);
     const redirectOnSuccess = options.redirectOnSuccess ?? false;
@@ -118,7 +121,13 @@ export const useCourse = (course?: Course, options: UseCourseOptions = {}) => {
     };
 
     const revalidateCourses = async () => {
-        await router.invalidate();
+        // Las listas se refrescan aunque estén inactivas (p. ej. al volver desde editar);
+        // el detalle solo se marca como obsoleto.
+        await Promise.all([
+            queryClient.invalidateQueries({ queryKey: coursesQueries.lists(), refetchType: "all" }),
+            queryClient.invalidateQueries({ queryKey: coursesQueries.details() }),
+            queryClient.invalidateQueries({ queryKey: dashboardQueries.all }),
+        ]);
     };
 
     const createMutation = useMutation({

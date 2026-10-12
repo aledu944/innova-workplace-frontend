@@ -2,12 +2,12 @@ import apiClient from "@/shared/lib/api-client";
 import { createServerFn } from "@tanstack/react-start";
 import type { GetStudentsResponse } from "../types/get-students-response.interface";
 import { StudentMapper } from "../mappers/student.mapper";
-import type { RequestFilterOptions } from "#/shared/types/filtered-pagination-options.interface";
+import { listFiltersSchema } from "#/shared/schemas/list-filters.schema";
 
 
 
 export const getStudents = createServerFn({ method: "GET" })
-    .inputValidator((input: RequestFilterOptions) => input)
+    .validator(listFiltersSchema)
     .handler(async ({ data: filters }) => {
         
         const { data } = await apiClient.get<GetStudentsResponse>("/students", {

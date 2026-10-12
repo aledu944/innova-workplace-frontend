@@ -1,12 +1,13 @@
 'use client'
 import { useEffect, useState } from "react";
-import { useRouter } from "@tanstack/react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
+import { dashboardQueries } from "@/features/dashboard/queries/dashboard.queries";
+import { studentsQueries } from "../queries/students.queries";
 import type { Student } from "../entities/student.entity";
 import { createStudent } from "../server/create-student";
 import { updateStudent } from "../server/update-student";
@@ -15,9 +16,20 @@ import { studentCreateSchema, studentUpdateSchema, type StudentCreateInput, type
 
 
 
+// Los nulls de la API no son válidos para los campos opcionales del schema.
+const toUpdateValues = (student?: Student): StudentUpdateInput => ({
+    id: student?.id,
+    name: student?.name ?? '',
+    lastName: student?.lastName ?? '',
+    email: student?.email ?? '',
+    nationality: student?.nationality ?? '',
+    phone: student?.phone || undefined,
+    documentType: student?.documentType || undefined,
+    documentNumber: student?.documentNumber || undefined,
+});
+
 export const useStudent = (student?: Student) => {
 
-    const router = useRouter();
     const queryClient = useQueryClient();
     const [isOpenModal, setIsOpenModal] = useState(false);
 
@@ -40,24 +52,20 @@ export const useStudent = (student?: Student) => {
 
     const updateForm = useForm<StudentUpdateInput>({
         resolver: zodResolver(studentUpdateSchema),
-        defaultValues: {
-            ...student,
-            phone: student?.phone || undefined,
-        }
+        defaultValues: toUpdateValues(student),
     })
 
     useEffect(() => {
         if (student) {
-            updateForm.reset({
-                ...student,
-                phone: student?.phone || undefined,
-            });
+            updateForm.reset(toUpdateValues(student));
         }
     }, [student, updateForm]);
 
     const revalidateStudents = async () => {
-        queryClient.invalidateQueries({ queryKey: ['students-stats'] });
-        await router.invalidate();
+        await Promise.all([
+            queryClient.invalidateQueries({ queryKey: studentsQueries.all }),
+            queryClient.invalidateQueries({ queryKey: dashboardQueries.all }),
+        ]);
     }
 
     const createMutation = useMutation({
@@ -94,7 +102,6 @@ export const useStudent = (student?: Student) => {
                 toast.error('Error al actualizar el estudiante')
                 return
             }
-            updateForm.reset();
             toast.success(data?.message)
             await revalidateStudents()
             setIsOpenModal(false)

@@ -4,7 +4,7 @@ import { courseUpdateSchema } from "../schema";
 import { handleServerFunctionError } from "@/shared/helpers";
 
 export const updateCourse = createServerFn({ method: "POST" })
-    .inputValidator(courseUpdateSchema)
+    .validator(courseUpdateSchema)
     .handler(async ({ data: course }) => {
         const { id, instructorId, ...courseValues } = course;
 

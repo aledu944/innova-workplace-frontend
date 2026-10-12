@@ -63,7 +63,7 @@ export function LoginForm() {
                                 name="password"
                                 control={loginForm.control}
                                 render={({ field, fieldState }) => (
-                                    <Field>
+                                    <Field data-invalid={fieldState.invalid}>
                                         <FieldLabel htmlFor="password">Password</FieldLabel>
                                         <InputGroup>
                                             <InputGroupAddon>
@@ -98,7 +98,7 @@ export function LoginForm() {
 
                                 )}
                             />
-                            <Button type="submit">
+                            <Button type="submit" disabled={isPending}>
                                 {isPending ? "Iniciando sesión..." : "Iniciar sesión"}
                             </Button>
                         </FieldGroup>

@@ -1,20 +1,29 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createCertificate } from "../server/create-certificate";
 import type { Enrollment } from "../entities/enrollment.entity";
-import { useRouter } from "@tanstack/react-router";
+import { dashboardQueries } from "@/features/dashboard/queries/dashboard.queries";
+import { enrollmentsQueries } from "../queries/enrollments.queries";
 import { toast } from "sonner";
 
 
 
 export const useCreateCertificate = (enrollment: Enrollment) => {
 
-    const router = useRouter();
+    const queryClient = useQueryClient();
 
     const { mutateAsync, isPending } = useMutation({
         mutationFn: createCertificate,
-        onSuccess: () => {
+        onSuccess: ({ error }) => {
+            if (error) {
+                toast.error(error);
+                return;
+            }
+
             toast.success('Certificado generado correctamente');
-            router.invalidate({ sync: true });
+            return Promise.all([
+                queryClient.invalidateQueries({ queryKey: enrollmentsQueries.all }),
+                queryClient.invalidateQueries({ queryKey: dashboardQueries.all }),
+            ]);
         }
 
     })

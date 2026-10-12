@@ -10,6 +10,7 @@ export interface EnrollmentResponse {
         id: string;
         email: string;
         name: string;
+        lastName?: string;
     };
     course: {
         id: string;

@@ -1,15 +1,26 @@
-import { useQuery } from "@tanstack/react-query"
-import { getCourses } from "../server/get-courses";
+import { useState } from "react";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
-export const useCourseCombobox = (search: string | undefined) => {
-    const { data, isLoading, error } = useQuery({
-        queryKey: ["course-combobox", search],
-        queryFn: async () => getCourses({ data: { search } }),
-    })
+import { useDebouncedValue } from "#/shared/hooks/use-debounced-value";
+import { coursesQueries } from "../queries/courses.queries";
+
+export const useCourseCombobox = () => {
+    const [search, setSearch] = useState("");
+    const [enabled, setEnabled] = useState(false);
+    const debouncedSearch = useDebouncedValue(search.trim(), 300);
+
+    const { data, isFetching, error } = useQuery({
+        ...coursesQueries.list({ search: debouncedSearch || undefined, limit: 20 }),
+        placeholderData: keepPreviousData,
+        enabled,
+        staleTime: 60_000,
+    });
 
     return {
-        courses: data?.courses || [],
-        isLoading,
+        courses: data?.courses ?? [],
+        isLoading: isFetching && !data,
         error,
-    }
-}
+        setSearch,
+        setEnabled,
+    };
+};

@@ -3,7 +3,7 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { TrendingUpDownIcon, TrendingUp } from '@hugeicons/core-free-icons';
 
 import { cn } from '#/shared/lib/utils';
-import { getStudentStats } from '#/features/students/server/get-student-stats';
+import { studentsQueries } from '#/features/students/queries/students.queries';
 
 import { Badge } from '#/shared/components/ui/badge';
 import { Card, CardContent } from '#/shared/components/ui/card';
@@ -12,11 +12,7 @@ import { Card, CardContent } from '#/shared/components/ui/card';
 
 export const StudentCardStats = () => {
 
-    const { data, isPending, error } = useQuery({
-        queryKey: ['students-stats'],
-        queryFn: getStudentStats,
-        staleTime: 1000 * 60 * 60, // 1 hora
-    });
+    const { data, isPending, error } = useQuery(studentsQueries.stats());
 
 
     if (isPending) {

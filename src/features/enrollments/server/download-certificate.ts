@@ -4,7 +4,7 @@ import apiClient from "@/shared/lib/api-client";
 import { handleServerFunctionError } from "@/shared/helpers";
 
 export const downloadCertificate = createServerFn({ method: 'POST' })
-    .inputValidator((certificateId: string) => certificateId)
+    .validator((certificateId: string) => certificateId)
     .handler(
         async ({ data: certificateId }) => {
             try {

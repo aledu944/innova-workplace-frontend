@@ -5,7 +5,7 @@ import { studentCreateSchema } from '../schema';
 
 
 export const createStudent = createServerFn({ method: "POST" })
-    .inputValidator(studentCreateSchema)
+    .validator(studentCreateSchema)
     .handler(async ({ data: student }) => {
         try {
             const { data } = await apiClient.post<{ message: string; }>("/students", student);

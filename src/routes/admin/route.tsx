@@ -1,11 +1,12 @@
 import { Sidebar } from '#/shared/layouts/sidebar';
 import { dataTableSearchSchema } from '#/shared/schemas/data-table-search.schema';
 import { createFileRoute, Outlet } from '@tanstack/react-router';
-import { getSession } from '#/features/auth/server/get-session';
+import { sessionQueries } from '#/features/auth/queries/session.queries';
 
 
 export const Route = createFileRoute('/admin')({
-    beforeLoad: () => getSession(),
+    // La sesión se cachea en Query: no hay RPC en cada navegación.
+    beforeLoad: ({ context }) => context.queryClient.ensureQueryData(sessionQueries.current()),
     validateSearch: dataTableSearchSchema,
     component: RouteComponent,
 });

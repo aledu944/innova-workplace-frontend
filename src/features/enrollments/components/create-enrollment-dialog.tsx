@@ -37,7 +37,15 @@ export const CreateEnrollmentDialog = () => {
                         control={createForm.control}
                         render={({ field, fieldState }) => (
                             <Field data-invalid={fieldState.invalid}>
-                                <StudentCombobox onValueChange={(student) => field.onChange(student.id)} />
+                                <FieldLabel htmlFor={field.name}>
+                                    Estudiante <span className="text-destructive">*</span>
+                                </FieldLabel>
+                                <StudentCombobox
+                                    id={field.name}
+                                    value={field.value}
+                                    onValueChange={field.onChange}
+                                    invalid={fieldState.invalid}
+                                />
                                 {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                             </Field>
                         )}
@@ -48,7 +56,15 @@ export const CreateEnrollmentDialog = () => {
                         control={createForm.control}
                         render={({ field, fieldState }) => (
                             <Field data-invalid={fieldState.invalid}>
-                                <CourseCombobox onValueChange={(course) => field.onChange(course.id)} />
+                                <FieldLabel htmlFor={field.name}>
+                                    Curso <span className="text-destructive">*</span>
+                                </FieldLabel>
+                                <CourseCombobox
+                                    id={field.name}
+                                    value={field.value}
+                                    onValueChange={field.onChange}
+                                    invalid={fieldState.invalid}
+                                />
                                 {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                             </Field>
                         )}

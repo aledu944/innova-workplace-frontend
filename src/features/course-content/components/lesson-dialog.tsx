@@ -108,8 +108,8 @@ export const LessonDialog = ({ open, lesson, isPending, onSubmit, onOpenChange }
                     <Controller
                         name="notes"
                         control={form.control}
-                        render={({ field }) => (
-                            <Field>
+                        render={({ field, fieldState }) => (
+                            <Field data-invalid={fieldState.invalid}>
                                 <FieldLabel htmlFor={field.name}>Notas (Markdown)</FieldLabel>
                                 <div data-color-mode="dark">
                                     <MDEditor
@@ -121,6 +121,7 @@ export const LessonDialog = ({ open, lesson, isPending, onSubmit, onOpenChange }
                                         textareaProps={{ id: field.name, placeholder: "Apuntes de la clase" }}
                                     />
                                 </div>
+                                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                             </Field>
                         )}
                     />

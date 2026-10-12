@@ -5,7 +5,7 @@ import apiClient from "@/shared/lib/api-client";
 import { handleServerFunctionError } from "@/shared/helpers";
 
 export const updateStudent = createServerFn({ method: "POST" })
-    .inputValidator(studentUpdateSchema)
+    .validator(studentUpdateSchema)
     .handler(
         async ({ data: student }) => {
 

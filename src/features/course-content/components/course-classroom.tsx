@@ -5,15 +5,15 @@ import { PlusIcon } from "lucide-react";
 
 import type { CourseContent, CourseLesson, CourseSection } from "../entities/course-content.entity";
 import { moveId, useCourseContent } from "../hooks/use-course-content";
-import type { LessonInput } from "../schema";
+import type { LessonInput, SectionInput } from "../schema";
 import { ConfirmDeleteDialog } from "./confirm-delete-dialog";
 import { CourseResourcesForm } from "./course-resources-form";
 import { LessonDialog } from "./lesson-dialog";
 import { SectionCard } from "./section-card";
+import { SectionTitleForm } from "./section-title-form";
 
 import { Button } from "@/shared/components/ui/button";
 import { Card, CardContent } from "@/shared/components/ui/card";
-import { Input } from "@/shared/components/ui/input";
 import { Spinner } from "@/shared/components/ui/spinner";
 
 interface Props {
@@ -25,15 +25,11 @@ type DeleteState = { type: "section"; section: CourseSection } | { type: "lesson
 
 export const CourseClassroom = ({ content }: Props) => {
     const classroom = useCourseContent(content);
-    const [newSection, setNewSection] = useState("");
     const [lessonDialog, setLessonDialog] = useState<LessonDialogState>(null);
     const [toDelete, setToDelete] = useState<DeleteState>(null);
 
-    const handleAddSection = async () => {
-        if (!newSection.trim()) return;
-        await classroom.addSection.mutateAsync({ data: { courseId: content.id, title: newSection.trim() } });
-        setNewSection("");
-    };
+    const handleAddSection = ({ title }: SectionInput) =>
+        classroom.addSection.mutateAsync({ data: { courseId: content.id, title } });
 
     const handleSubmitLesson = async (values: LessonInput) => {
         if (!lessonDialog) return;
@@ -100,19 +96,19 @@ export const CourseClassroom = ({ content }: Props) => {
                 ))}
 
                 <Card>
-                    <CardContent className="flex flex-wrap items-center gap-3">
-                        <Input
-                            value={newSection}
-                            onChange={(e) => setNewSection(e.target.value)}
-                            onKeyDown={(e) => e.key === "Enter" && handleAddSection()}
-                            aria-label="Título de la nueva sección"
+                    <CardContent>
+                        <SectionTitleForm
+                            label="Título de la nueva sección"
                             placeholder="Título de la nueva sección"
-                            className="max-w-sm"
-                        />
-                        <Button onClick={handleAddSection} disabled={classroom.addSection.isPending || !newSection.trim()}>
-                            {classroom.addSection.isPending ? <Spinner /> : <PlusIcon className="size-4" />}
-                            Agregar sección
-                        </Button>
+                            onSubmit={handleAddSection}
+                        >
+                            {({ isSubmitting }) => (
+                                <Button type="submit" disabled={isSubmitting}>
+                                    {isSubmitting ? <Spinner /> : <PlusIcon className="size-4" />}
+                                    Agregar sección
+                                </Button>
+                            )}
+                        </SectionTitleForm>
                     </CardContent>
                 </Card>
             </div>

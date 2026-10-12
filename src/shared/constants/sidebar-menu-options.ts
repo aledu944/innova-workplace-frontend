@@ -14,7 +14,7 @@ export const SIDEBAR_MENU_OPTIONS = [
     },
     {
         label: 'Profesores',
-        path: '/admin/teachers',
+        path: '/admin/instructors',
         icon: IdentityCardIcon,
     },
     {

@@ -9,7 +9,7 @@ import { handleServerFunctionError } from "@/shared/helpers";
 
 
 export const createCertificate = createServerFn({ method: 'POST' })
-    .inputValidator((enrollment: Enrollment) => enrollment)
+    .validator((enrollment: Enrollment) => enrollment)
     .handler(
         async ({data: enrollment }) => {
             try {

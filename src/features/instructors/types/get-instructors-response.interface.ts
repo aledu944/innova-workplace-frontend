@@ -6,7 +6,8 @@ export interface InstructorResponse {
     lastName: string;
     email: string;
     photo: string | null;
-    specialty: string;
+    bio: string | null;
+    specialty: string | null;
     isActive: boolean;
     createdAt: string | Date;
 }

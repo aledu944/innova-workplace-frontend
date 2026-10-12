@@ -9,6 +9,7 @@ export class InstructorMapper {
             lastName: response.lastName,
             email: response.email,
             photo: response.photo,
+            bio: response.bio,
             specialty: response.specialty,
             isActive: response.isActive,
             createdAt: new Date(response.createdAt),

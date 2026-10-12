@@ -1,113 +1,40 @@
-"use client";
-
-import { useMemo, useState } from "react";
-
+import { AsyncCombobox } from "#/shared/components/async-combobox";
 import { useInstructorCombobox } from "../hooks/use-instructor-combobox";
 
-import {
-    Combobox,
-    ComboboxContent,
-    ComboboxGroup,
-    ComboboxInput,
-    ComboboxItem,
-    ComboboxList,
-} from "@/shared/components/ui/combobox";
-
 interface Props {
+    id?: string;
     value?: string;
-    onValueChange: (value: string) => void;
+    onValueChange: (instructorId: string) => void;
     selectedLabel?: string;
+    invalid?: boolean;
 }
 
-export const InstructorCombobox = ({ value, onValueChange, selectedLabel }: Props) => {
-    const [open, setOpen] = useState(false);
-    const [searchInput, setSearchInput] = useState("");
-
-    const { instructors, isLoading } = useInstructorCombobox(searchInput);
-
-    const instructorLabels = useMemo(
-        () =>
-            new Map(
-                instructors.map((instructor) => [
-                    instructor.id,
-                    `${instructor.name} ${instructor.lastName}`,
-                ])
-            ),
-        [instructors]
-    );
-
-    const getSelectedInstructor = () => {
-        if (!value) return "";
-        return instructorLabels.get(value) ?? selectedLabel ?? "";
-    };
+export const InstructorCombobox = ({ id, value, onValueChange, selectedLabel, invalid }: Props) => {
+    const { instructors, isLoading, setSearch, setEnabled } = useInstructorCombobox(Boolean(value));
 
     return (
-        <div className="flex flex-col gap-2">
-            <label className="text-sm font-medium">Instructor</label>
-            <Combobox
-                open={open}
-                onOpenChange={(nextOpen) => {
-                    setOpen(nextOpen);
-                    if (nextOpen) {
-                        setSearchInput("");
-                    }
-                }}
-                value={value || null}
-                onValueChange={(instructorId) => {
-                    if (!instructorId) {
-                        onValueChange("");
-                        setSearchInput("");
-                        return;
-                    }
-
-                    onValueChange(instructorId);
-                    setSearchInput("");
-                    setOpen(false);
-                }}
-                inputValue={open ? searchInput : getSelectedInstructor()}
-                onInputValueChange={setSearchInput}
-                itemToStringLabel={(instructorId) => instructorLabels.get(instructorId) ?? selectedLabel ?? ""}
-                filter={null}
-                modal={false}
-            >
-                <ComboboxInput
-                    className="w-full"
-                    placeholder="Buscar instructor..."
-                    showClear
-                />
-                <ComboboxContent className="z-[60]">
-                    {isLoading ? (
-                        <div className="p-4 text-center text-sm text-muted-foreground">
-                            Cargando...
-                        </div>
-                    ) : (
-                        <>
-                            {instructors.length === 0 ? (
-                                <div className="p-4 text-center text-sm text-muted-foreground">
-                                    No encontrado.
-                                </div>
-                            ) : (
-                                <ComboboxList>
-                                    <ComboboxGroup>
-                                        {instructors.map((instructor) => (
-                                            <ComboboxItem key={instructor.id} value={instructor.id}>
-                                                <span className="flex flex-col pr-6">
-                                                    <span>
-                                                        {instructor.name} {instructor.lastName}
-                                                    </span>
-                                                    <span className="text-xs text-muted-foreground">
-                                                        {instructor.email}
-                                                    </span>
-                                                </span>
-                                            </ComboboxItem>
-                                        ))}
-                                    </ComboboxGroup>
-                                </ComboboxList>
-                            )}
-                        </>
-                    )}
-                </ComboboxContent>
-            </Combobox>
-        </div>
+        <AsyncCombobox
+            id={id}
+            items={instructors}
+            value={value ?? ""}
+            onValueChange={onValueChange}
+            getValue={(instructor) => instructor.id}
+            getLabel={(instructor) => `${instructor.name} ${instructor.lastName}`}
+            renderItem={(instructor) => (
+                <span className="flex flex-col pr-6">
+                    <span>
+                        {instructor.name} {instructor.lastName}
+                    </span>
+                    <span className="text-xs text-muted-foreground">{instructor.email}</span>
+                </span>
+            )}
+            onSearchChange={setSearch}
+            onOpenChange={setEnabled}
+            isLoading={isLoading}
+            invalid={invalid}
+            selectedLabel={selectedLabel}
+            placeholder="Buscar instructor..."
+            emptyText="No encontrado."
+        />
     );
 };

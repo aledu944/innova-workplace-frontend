@@ -1,4 +1,5 @@
 import z from "zod";
+import { listFiltersSchema } from "#/shared/schemas/list-filters.schema";
 import { PaymentMethod } from "../types/payment-methods.enum";
 
 export const enrollmentCreateSchema = z.object({
@@ -8,3 +9,10 @@ export const enrollmentCreateSchema = z.object({
 });
 
 export type EnrollmentCreateInput = z.infer<typeof enrollmentCreateSchema>;
+
+export const enrollmentFiltersSchema = listFiltersSchema.extend({
+    courseId: z.string().uuid().optional(),
+    studentId: z.string().uuid().optional(),
+});
+
+export type EnrollmentFilters = z.input<typeof enrollmentFiltersSchema>;

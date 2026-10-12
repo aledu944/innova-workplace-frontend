@@ -9,7 +9,7 @@ import type { LoginResponse } from "../types/login-response.interface";
 
 
 export const loginUser = createServerFn({ method: "POST" })
-    .inputValidator(loginSchema)
+    .validator(loginSchema)
     .handler(
         async ({ data: credentials }) => {
 

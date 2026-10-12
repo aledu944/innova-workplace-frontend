@@ -1,20 +1,22 @@
 import { ArrowLeftIcon } from "lucide-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { CourseForm } from "#/features/courses/components/course-form";
 import { useCourse } from "#/features/courses/hooks/use-course";
-import { getCourse } from "#/features/courses/server/get-course";
+import { coursesQueries } from "#/features/courses/queries/courses.queries";
 import { Button } from "#/shared/components/ui/button";
 
 export const Route = createFileRoute("/admin/courses/$slug/edit")({
-    loader: ({ params }) => getCourse({ data: { slug: params.slug } }),
+    loader: ({ context, params }) => context.queryClient.ensureQueryData(coursesQueries.detail(params.slug)),
     component: RouteComponent,
 });
 
 const coursesSearch = { page: 1, limit: 10, search: "" };
 
 function RouteComponent() {
-    const { course } = Route.useLoaderData();
+    const { slug } = Route.useParams();
+    const { data: { course } } = useSuspenseQuery(coursesQueries.detail(slug));
     const {
         updateForm,
         handleUpdate,
@@ -28,7 +30,7 @@ function RouteComponent() {
             <header className="py-6">
                 <div className="container flex flex-col gap-4">
                     <Button asChild variant="ghost" size="sm" className="w-fit">
-                        <Link to="/admin/courses" search={coursesSearch}>
+                        <Link to="/admin/courses" search={coursesSearch} preload="intent">
                             <ArrowLeftIcon className="size-4" />
                             Cursos
                         </Link>

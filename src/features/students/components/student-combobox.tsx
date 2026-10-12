@@ -1,56 +1,36 @@
-import { useState } from "react";
-import type { Student } from "../entities/student.entity";
+import { AsyncCombobox } from "#/shared/components/async-combobox";
 import { useStudentCombobox } from "../hooks/use-student-combobox";
-import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "@/shared/components/ui/combobox";
-import { Label } from "@/shared/components/ui/label";
-
 
 interface Props {
-    onValueChange: (student: Student) => void;
+    id?: string;
+    value: string;
+    onValueChange: (studentId: string) => void;
+    invalid?: boolean;
 }
 
-export const StudentCombobox = ({ onValueChange }: Props) => {
-    const [searchInput, setSearchInput] = useState('');
-
-    const { students } = useStudentCombobox(searchInput);
-
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setSearchInput(e.target.value);
-    };
-
-
-    const handleSelect = (student: Student) => {
-        onValueChange(student);
-        setSearchInput(`${student.name} ${student.lastName}`);
-    }
-
+export const StudentCombobox = ({ id, value, onValueChange, invalid }: Props) => {
+    const { students, isLoading, setSearch, setEnabled } = useStudentCombobox();
 
     return (
-        <>
-            <Label htmlFor="student-combobox">Selecciona un estudiante</Label>
-            <Combobox
-                onValueChange={(student) => handleSelect(student as Student)}
-                items={students}
-                itemToStringValue={(student: Student) => student.name}
-            >
-                <ComboboxInput id="student-combobox" value={searchInput} onChange={handleInputChange} placeholder="Busca un estudiante por nombre" />
-                <ComboboxContent
-                    style={{
-                        pointerEvents: 'auto',
-                    }}
-                >
-                    <ComboboxEmpty>No se encontraron estudiantes.</ComboboxEmpty>
-                    <ComboboxList>
-                        {(student: Student) => (
-                            <ComboboxItem
-                                key={student.id} 
-                                value={student}>
-                                {student.name} {student.lastName} - <span className="text-muted-foreground text-xs">{student.email}</span>
-                            </ComboboxItem>
-                        )}
-                    </ComboboxList>
-                </ComboboxContent>
-            </Combobox>
-        </>
+        <AsyncCombobox
+            id={id}
+            items={students}
+            value={value}
+            onValueChange={onValueChange}
+            getValue={(student) => student.id}
+            getLabel={(student) => `${student.name} ${student.lastName}`}
+            renderItem={(student) => (
+                <>
+                    {student.name} {student.lastName} -{" "}
+                    <span className="text-muted-foreground text-xs">{student.email}</span>
+                </>
+            )}
+            onSearchChange={setSearch}
+            onOpenChange={setEnabled}
+            isLoading={isLoading}
+            invalid={invalid}
+            placeholder="Busca un estudiante por nombre"
+            emptyText="No se encontraron estudiantes."
+        />
     );
 };

@@ -1,12 +1,12 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router';
+import { HeadContent, Scripts, createRootRouteWithContext } from '@tanstack/react-router';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import { TanStackDevtools } from '@tanstack/react-devtools';
 
 import appCss from '../styles.css?url';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import type { QueryClient } from '@tanstack/react-query';
 import { Toaster } from '#/shared/components/ui/sonner';
 
-export const Route = createRootRoute({
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient; }>()({
     head: () => ({
         meta: [
             {
@@ -30,8 +30,6 @@ export const Route = createRootRoute({
     shellComponent: RootDocument,
 });
 
-const queryClient = new QueryClient();
-
 function RootDocument({ children }: { children: React.ReactNode; }) {
     return (
         <html lang="es">
@@ -39,10 +37,8 @@ function RootDocument({ children }: { children: React.ReactNode; }) {
                 <HeadContent />
             </head>
             <body className='dark'>
-                <QueryClientProvider client={queryClient}>
-                    {children}
-                    <Toaster theme="dark" position="top-right" richColors />
-                </QueryClientProvider>
+                {children}
+                <Toaster theme="dark" position="top-right" richColors />
                 <TanStackDevtools
                     config={{
                         position: 'bottom-right',

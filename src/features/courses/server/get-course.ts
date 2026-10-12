@@ -13,7 +13,7 @@ const isCourseResponse = (value: CourseResponse | GetCourseResponse | undefined)
     typeof value === "object" && value !== null && "id" in value;
 
 export const getCourse = createServerFn({ method: "GET" })
-    .inputValidator(z.object({ slug: z.string().min(1, "Curso inválido") }))
+    .validator(z.object({ slug: z.string().min(1, "Curso inválido") }))
     .handler(async ({ data: { slug } }) => {
         const { data } = await apiClient.get<CourseResponse | GetCourseResponse>(`/courses/${slug}`);
         const courseResponse = "course" in data ? data.course : data;

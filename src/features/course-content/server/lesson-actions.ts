@@ -8,7 +8,7 @@ import { lessonSchema } from "../schema";
 const uuid = z.string().uuid();
 
 export const createLesson = createServerFn({ method: "POST" })
-    .inputValidator(lessonSchema.extend({ sectionId: uuid }))
+    .validator(lessonSchema.extend({ sectionId: uuid }))
     .handler(async ({ data: { sectionId, ...lesson } }) => {
         try {
             const { data } = await apiClient.post<{ message: string }>(`/course-sections/${sectionId}/lessons`, lesson);
@@ -19,7 +19,7 @@ export const createLesson = createServerFn({ method: "POST" })
     });
 
 export const updateLesson = createServerFn({ method: "POST" })
-    .inputValidator(lessonSchema.extend({ id: uuid }))
+    .validator(lessonSchema.extend({ id: uuid }))
     .handler(async ({ data: { id, ...lesson } }) => {
         try {
             const { data } = await apiClient.patch<{ message: string }>(`/course-lessons/${id}`, lesson);
@@ -30,7 +30,7 @@ export const updateLesson = createServerFn({ method: "POST" })
     });
 
 export const deleteLesson = createServerFn({ method: "POST" })
-    .inputValidator(z.object({ id: uuid }))
+    .validator(z.object({ id: uuid }))
     .handler(async ({ data: { id } }) => {
         try {
             const { data } = await apiClient.delete<{ message: string }>(`/course-lessons/${id}`);
@@ -41,7 +41,7 @@ export const deleteLesson = createServerFn({ method: "POST" })
     });
 
 export const reorderLessons = createServerFn({ method: "POST" })
-    .inputValidator(z.object({ sectionId: uuid, ids: z.array(uuid).min(1) }))
+    .validator(z.object({ sectionId: uuid, ids: z.array(uuid).min(1) }))
     .handler(async ({ data: { sectionId, ids } }) => {
         try {
             const { data } = await apiClient.patch<{ message: string }>(

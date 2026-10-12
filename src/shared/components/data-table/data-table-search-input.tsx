@@ -16,13 +16,9 @@ export const DataTableSearchInput = ({ placeholder }: Props) => {
 
     const [searchInput, setSearchInput] = useState(search);
 
+    // Solo sincroniza el input local con la URL; nunca navega al montar.
     useEffect(() => {
         setSearchInput(search);
-
-        if (search.trim() === '') {
-            handleSearch();
-        }
-
     }, [search]);
 
     const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {

@@ -1,15 +1,18 @@
 import { CourseGrid } from "#/features/courses/components/course-grid";
-import { getCourses } from "#/features/courses/server/get-courses";
+import { coursesQueries } from "#/features/courses/queries/courses.queries";
+import { toListFilters } from "#/shared/schemas/list-filters.schema";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/admin/courses/")({
     component: RouteComponent,
-    loaderDeps: ({ search }) => search,
-    loader: ({ deps }) => getCourses({ data: deps }),
+    loaderDeps: ({ search }) => toListFilters(search),
+    loader: ({ context, deps }) => context.queryClient.ensureQueryData(coursesQueries.list(deps)),
 });
 
 function RouteComponent() {
-    const { courses, meta } = Route.useLoaderData();
+    const deps = Route.useLoaderDeps();
+    const { data } = useSuspenseQuery(coursesQueries.list(deps));
 
     return (
         <>
@@ -24,7 +27,7 @@ function RouteComponent() {
 
             <section>
                 <div className="container">
-                    <CourseGrid courses={courses} meta={meta} isPending={false} />
+                    <CourseGrid courses={data.courses} meta={data.meta} isPending={false} />
                 </div>
             </section>
         </>

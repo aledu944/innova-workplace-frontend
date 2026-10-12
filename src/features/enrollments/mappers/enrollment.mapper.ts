@@ -17,6 +17,7 @@ export class EnrollmentMapper {
                 id: response.student.id,
                 email: response.student.email,
                 name: response.student.name,
+                lastName: response.student.lastName,
             },
             course: {
                 id: response.course.id,

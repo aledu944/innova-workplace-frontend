@@ -4,7 +4,8 @@ export interface Instructor {
     lastName: string;
     email: string;
     photo: string | null;
-    specialty: string;
+    bio: string | null;
+    specialty: string | null;
     isActive: boolean;
     createdAt: Date;
 }
