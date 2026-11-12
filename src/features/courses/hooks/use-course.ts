@@ -32,8 +32,8 @@ const DEFAULT_MODULE = {
 
 const DEFAULT_COURSE_VALUES: CourseCreateInput = {
     title: "",
-    price: 0,
-    currency: "USD",
+    priceBob: 0,
+    priceUsd: 0,
     summary: "",
     overview: "",
     startDate: new Date(),
@@ -68,8 +68,8 @@ const toDateTimeLocalValue = (date: Date) => {
 const toCourseUpdateInput = (course: Course): CourseUpdateInput => ({
     id: course.id,
     title: course.title,
-    price: course.price,
-    currency: course.currency,
+    priceBob: course.priceBob,
+    priceUsd: course.priceUsd,
     summary: course.summary,
     overview: course.overview,
     startDate: course.startDate,

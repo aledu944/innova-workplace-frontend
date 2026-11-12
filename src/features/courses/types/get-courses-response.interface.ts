@@ -8,6 +8,15 @@ export interface CourseModuleResponse {
     order: number;
 }
 
+export interface CoursePriceResponse {
+    currency: "BOB" | "USD";
+    /** Precio de lista. */
+    amount: number;
+    /** Precio con la promoción vigente aplicada. */
+    finalAmount: number;
+    percentOff: number;
+}
+
 export interface CourseResponse {
     id: string;
     title: string;
@@ -17,9 +26,8 @@ export interface CourseResponse {
     modality: CourseModality;
     level?: CourseLevel | null;
     coverImage: string | null;
-    currency: string;
     isActive: boolean;
-    price: string;
+    prices: CoursePriceResponse[];
     slug: string;
     duration: string;
     lessons: number;

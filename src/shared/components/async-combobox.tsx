@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 
 import {
     Combobox,
@@ -49,6 +49,12 @@ export const AsyncCombobox = <T,>({
     showClear = true,
 }: Props<T>) => {
     const [open, setOpen] = useState(false);
+    // Dentro de un Dialog modal (Radix) el popup debe montarse en el propio diálogo:
+    // si se monta en <body>, Radix bloquea los clics y solo funciona el teclado.
+    const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null);
+    const anchorRef = useCallback((node: HTMLDivElement | null) => {
+        setPortalContainer(node?.closest<HTMLElement>('[data-slot="dialog-content"]') ?? null);
+    }, []);
     const [searchInput, setSearchInput] = useState("");
     const knownLabels = useRef(new Map<string, string>());
 
@@ -84,14 +90,16 @@ export const AsyncCombobox = <T,>({
             filter={null}
             modal={false}
         >
-            <ComboboxInput
-                id={id}
-                className="w-full"
-                placeholder={placeholder}
-                aria-invalid={invalid}
-                showClear={showClear}
-            />
-            <ComboboxContent className="z-[60]">
+            <div ref={anchorRef} className="contents">
+                <ComboboxInput
+                    id={id}
+                    className="w-full"
+                    placeholder={placeholder}
+                    aria-invalid={invalid}
+                    showClear={showClear}
+                />
+            </div>
+            <ComboboxContent className="z-[60]" container={portalContainer ?? undefined}>
                 {isLoading ? (
                     <div className="p-4 text-center text-sm text-muted-foreground">Cargando...</div>
                 ) : items.length === 0 ? (

@@ -177,11 +177,11 @@ export function CourseForm<T extends CourseFormInput>({
             <CourseFormSection title="Precio y programación" description="Configura costos, fechas y características académicas.">
                 <div className="grid gap-5 lg:grid-cols-4">
                     <Controller
-                        name={"price" as Path<T>}
+                        name={"priceBob" as Path<T>}
                         control={form.control}
                         render={({ field, fieldState }) => (
                             <Field data-invalid={fieldState.invalid}>
-                                <FieldLabel htmlFor={field.name}>Precio {requiredMark}</FieldLabel>
+                                <FieldLabel htmlFor={field.name}>Precio Bolivia (Bs) {requiredMark}</FieldLabel>
                                 <Input
                                     id={field.name}
                                     type="number"
@@ -196,20 +196,19 @@ export function CourseForm<T extends CourseFormInput>({
                     />
 
                     <Controller
-                        name={"currency" as Path<T>}
+                        name={"priceUsd" as Path<T>}
                         control={form.control}
                         render={({ field, fieldState }) => (
                             <Field data-invalid={fieldState.invalid}>
-                                <FieldLabel htmlFor={field.name}>Moneda {requiredMark}</FieldLabel>
-                                <Select onValueChange={field.onChange} value={getTextValue(field.value)}>
-                                    <SelectTrigger id={field.name} className="w-full">
-                                        <SelectValue placeholder="Selecciona moneda" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectItem value="USD">USD</SelectItem>
-                                        <SelectItem value="BOB">BOB</SelectItem>
-                                    </SelectContent>
-                                </Select>
+                                <FieldLabel htmlFor={field.name}>Precio exterior (USD) {requiredMark}</FieldLabel>
+                                <Input
+                                    id={field.name}
+                                    type="number"
+                                    min={0}
+                                    step="0.01"
+                                    value={getNumberValue(field.value)}
+                                    onChange={(event) => field.onChange(event.target.value === "" ? "" : event.target.valueAsNumber)}
+                                />
                                 {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                             </Field>
                         )}

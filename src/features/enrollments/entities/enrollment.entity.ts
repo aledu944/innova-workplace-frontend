@@ -3,6 +3,7 @@ export interface Enrollment {
     
     finalPrice: string;
     originalPrice: string;
+    currency: "BOB" | "USD";
     
     discountAmount: string;
     paymentMethod: string;
@@ -21,6 +22,11 @@ export interface Enrollment {
         title: string;
         slug: string;
     };
+
+    promotion: {
+        id: string;
+        name: string;
+    } | null;
 
     certificate: {
         id: string;

@@ -20,11 +20,10 @@ const PAGE_SIZE = 10;
 
 interface Props {
     courseId: string;
-    currency: string;
 }
 
 /** Tabla de inscritos de un curso. Pagina y busca en estado local para no pisar los search params de la ruta. */
-export const CourseEnrollments = ({ courseId, currency }: Props) => {
+export const CourseEnrollments = ({ courseId }: Props) => {
     const [page, setPage] = useState(1);
     const [searchInput, setSearchInput] = useState("");
     const search = useDebouncedValue(searchInput.trim(), 300);
@@ -93,7 +92,7 @@ export const CourseEnrollments = ({ courseId, currency }: Props) => {
                                         </TableCell>
                                         <TableCell>
                                             <div className="flex flex-col">
-                                                <span>{formatCurrency(enrollment.finalPrice, currency)}</span>
+                                                <span>{formatCurrency(enrollment.finalPrice, enrollment.currency)}</span>
                                                 <span className="text-xs text-muted-foreground">{formatPaymentMethod(enrollment.paymentMethod)}</span>
                                             </div>
                                         </TableCell>

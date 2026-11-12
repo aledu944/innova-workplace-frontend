@@ -149,7 +149,7 @@ export const DashboardOverview = ({ data }: { data: Dashboard }) => {
                                         <p className="truncate text-sm text-muted-foreground">{enrollment.course.title}</p>
                                     </div>
                                     <div className="text-right text-sm">
-                                        <p className="font-medium tabular-nums">{formatCurrency(enrollment.finalPrice, enrollment.course.currency)}</p>
+                                        <p className="font-medium tabular-nums">{formatCurrency(enrollment.finalPrice, enrollment.currency)}</p>
                                         <p className="text-muted-foreground">
                                             {formatPaymentMethod(enrollment.paymentMethod)} · {formatDate(enrollment.enrolledAt)}
                                         </p>

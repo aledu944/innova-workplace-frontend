@@ -20,9 +20,11 @@ export interface Course {
     modality: CourseModality;
     level: CourseLevel;
     coverImage: string;
-    currency: string;
     isActive: boolean;
-    price: number;
+    /** Precio de lista en Bolivianos (Bolivia). */
+    priceBob: number;
+    /** Precio de lista en USD (exterior). */
+    priceUsd: number;
     slug: string;
     duration: string;
     lessons: number;

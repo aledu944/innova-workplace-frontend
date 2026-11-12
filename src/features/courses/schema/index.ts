@@ -10,8 +10,8 @@ export const courseModuleSchema = z.object({
 
 export const courseCreateSchema = z.object({
     title: z.string().min(1, "El título es requerido"),
-    price: z.coerce.number().min(0, "El precio debe ser mayor o igual a 0"),
-    currency: z.string().min(1, "La moneda es requerida"),
+    priceBob: z.coerce.number().min(0, "El precio en Bs debe ser mayor o igual a 0"),
+    priceUsd: z.coerce.number().min(0, "El precio en USD debe ser mayor o igual a 0"),
     summary: z.string().min(1, "El resumen es requerido"),
     overview: z.string().min(1, "El overview es requerido"),
     startDate: z.coerce.date({ error: "La fecha de inicio es requerida" }),

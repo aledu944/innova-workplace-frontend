@@ -4,6 +4,7 @@ export interface EnrollmentResponse {
     originalPrice: string;
     discountAmount: string;
     finalPrice: string;
+    currency: "BOB" | "USD";
     paymentMethod: string;
     createdAt: Date;
     student: {
@@ -17,6 +18,10 @@ export interface EnrollmentResponse {
         title: string;
         slug: string;
     };
+    promotion: {
+        id: string;
+        name: string;
+    } | null;
     certificate: {
         id: string;
     } | null;

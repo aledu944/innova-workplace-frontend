@@ -1,6 +1,9 @@
 import type { Course } from "../entities/course.entity";
 import type { CourseResponse } from "../types/get-courses-response.interface";
 
+const amountFor = (response: CourseResponse, currency: "BOB" | "USD") =>
+    Number(response.prices.find((price) => price.currency === currency)?.amount ?? 0);
+
 export class CourseMapper {
     static fromResponseToEntity(response: CourseResponse): Course {
         return {
@@ -12,9 +15,9 @@ export class CourseMapper {
             modality: response.modality,
             level: response.level ?? "BEGINNER",
             coverImage: response.coverImage ?? "",
-            currency: response.currency,
             isActive: response.isActive,
-            price: Number(response.price),
+            priceBob: amountFor(response, "BOB"),
+            priceUsd: amountFor(response, "USD"),
             slug: response.slug,
             duration: response.duration,
             lessons: response.lessons,

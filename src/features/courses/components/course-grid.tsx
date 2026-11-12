@@ -10,7 +10,7 @@ import { Button } from "@/shared/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/shared/components/ui/card";
 import { DataTableSearchInput } from "@/shared/components/data-table/data-table-search-input";
 import { PaginationButtons } from "@/shared/components/data-table/pagination-buttons";
-import { formatDate } from "@/shared/helpers";
+import { formatCurrency, formatDate } from "@/shared/helpers";
 import type { PaginationMeta } from "@/shared/types/pagination";
 
 interface Props {
@@ -20,12 +20,7 @@ interface Props {
 }
 
 const formatPrice = (course: Course) =>
-    new Intl.NumberFormat("es-BO", {
-        style: "currency",
-        currency: course.currency,
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 2,
-    }).format(course.price);
+    `${formatCurrency(course.priceBob, "BOB")} · ${formatCurrency(course.priceUsd, "USD")}`;
 
 const coursesSearch = { page: 1, limit: 10, search: "" };
 

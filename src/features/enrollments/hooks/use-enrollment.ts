@@ -15,6 +15,7 @@ const getDefaultEnrollmentValues = () => ({
     courseId: '',
     studentId: '',
     paymentMethod: PaymentMethod.BANK_TRANSFER,
+    currency: 'BOB' as 'BOB' | 'USD',
 });
 
 export const useEnrollment = () => {

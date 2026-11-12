@@ -6,6 +6,7 @@ export const enrollmentCreateSchema = z.object({
     studentId: z.string().min(1, { message: "Selecciona un estudiante" }),
     courseId: z.string().min(1, { message: "Selecciona un curso" }),
     paymentMethod: z.enum(PaymentMethod, { message: "Selecciona un método de pago" }),
+    currency: z.enum(["BOB", "USD"], { message: "Selecciona una moneda" }),
 });
 
 export type EnrollmentCreateInput = z.infer<typeof enrollmentCreateSchema>;

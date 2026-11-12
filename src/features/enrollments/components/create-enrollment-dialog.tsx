@@ -95,6 +95,28 @@ export const CreateEnrollmentDialog = () => {
                         )}
                     />
 
+                    <Controller
+                        name="currency"
+                        control={createForm.control}
+                        render={({ field, fieldState }) => (
+                            <Field data-invalid={fieldState.invalid}>
+                                <FieldLabel htmlFor={field.name}>
+                                    Moneda de cobro <span className="text-destructive">*</span>
+                                </FieldLabel>
+                                <Select onValueChange={field.onChange} value={field.value}>
+                                    <SelectTrigger id={field.name} className="w-full">
+                                        <SelectValue placeholder="Selecciona la moneda" />
+                                    </SelectTrigger>
+                                    <SelectContent className="select-content">
+                                        <SelectItem value="BOB" className="select-item">Bolivianos (Bs)</SelectItem>
+                                        <SelectItem value="USD" className="select-item">Dólares (USD)</SelectItem>
+                                    </SelectContent>
+                                </Select>
+                                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                            </Field>
+                        )}
+                    />
+
                     <div className="flex justify-end">
                         <Button type="submit" disabled={isCreating} className="w-full lg:w-fit">
                             {isCreating ? (

@@ -12,6 +12,8 @@ export class EnrollmentMapper {
             originalPrice: response.originalPrice,
             discountAmount: response.discountAmount,
             finalPrice: response.finalPrice,
+            currency: response.currency,
+            promotion: response.promotion ?? null,
             paymentMethod: response.paymentMethod,
             student: {
                 id: response.student.id,

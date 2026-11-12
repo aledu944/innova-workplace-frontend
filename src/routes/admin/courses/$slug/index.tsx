@@ -84,7 +84,7 @@ function RouteComponent() {
                                 </div>
                                 <p className="text-sm text-muted-foreground">{course.summary}</p>
                                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                                    <Fact icon={WalletIcon} label="Precio" value={formatCurrency(course.price, course.currency)} />
+                                    <Fact icon={WalletIcon} label="Precio" value={`${formatCurrency(course.priceBob, "BOB")} · ${formatCurrency(course.priceUsd, "USD")}`} />
                                     <Fact icon={CalendarIcon} label="Inicio" value={formatDate(course.startDate)} />
                                     <Fact icon={ClockIcon} label="Duración" value={course.duration} />
                                     <Fact icon={BookOpenIcon} label="Lecciones" value={String(course.lessons)} />
@@ -93,7 +93,7 @@ function RouteComponent() {
                         </CardContent>
                     </Card>
 
-                    <CourseEnrollments courseId={course.id} currency={course.currency} />
+                    <CourseEnrollments courseId={course.id} />
                 </div>
             </section>
         </>
