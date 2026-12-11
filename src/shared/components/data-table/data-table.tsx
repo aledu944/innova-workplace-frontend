@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { flexRender, getCoreRowModel, useReactTable, getSortedRowModel, type VisibilityState, type ColumnDef, type SortingState, type ColumnFiltersState } from "@tanstack/react-table";
+import { flexRender, useTable, type ColumnVisibilityState } from "@tanstack/react-table";
+
+import { dataTableFeatures, type DataTableColumnDef } from "./table-features";
 
 import { DataTableFilters } from "./data-table-filters";
 import { Card, CardContent } from "../ui/card";
@@ -8,19 +10,19 @@ import type { PaginationMeta } from "#/shared/types/pagination";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../ui/table";
 
 
-interface DataTableProps<TData> {
+interface DataTableProps<TData extends object> {
     title: string;
     data: TData[];
     isLoading?: boolean;
     globalFilterField?: string;
-    columns: ColumnDef<TData, any>[];
+    columns: DataTableColumnDef<TData>[];
     meta?: PaginationMeta | undefined;
     actions: React.ReactNode;
     searchPlaceholder?: string;
     showStatusFilter?: boolean;
 }
 
-export function DataTable<TData>({
+export function DataTable<TData extends object>({
     actions,
     title,
     columns,
@@ -30,25 +32,13 @@ export function DataTable<TData>({
     searchPlaceholder,
     showStatusFilter,
 }: DataTableProps<TData>) {
-    const [sorting, setSorting] = useState<SortingState>([]);
-    const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
-    const [columnVisibility, setColumnVisibility] = useState<VisibilityState>({});
+    const [columnVisibility, setColumnVisibility] = useState<ColumnVisibilityState>({});
 
-    const table = useReactTable({
-        data: data ?? [],
+    const table = useTable({
+        features: dataTableFeatures,
+        data,
         columns,
-        state: {
-            sorting,
-            columnFilters,
-            columnVisibility,
-        },
-        manualPagination: true,
-        manualSorting: true,
-        manualFiltering: true,
-        onSortingChange: setSorting,
-        getCoreRowModel: getCoreRowModel(),
-        getSortedRowModel: getSortedRowModel(),
-        onColumnFiltersChange: setColumnFilters,
+        state: { columnVisibility },
         onColumnVisibilityChange: setColumnVisibility,
     });
 
@@ -84,7 +74,7 @@ export function DataTable<TData>({
                         <TableBody>
                             {table.getRowModel().rows?.length ? (
                                 table.getRowModel().rows.map(row => (
-                                    <TableRow key={row.id} data-state={row.getIsSelected() && "selected"}>
+                                    <TableRow key={row.id}>
                                         {row.getVisibleCells().map(cell => (
                                             <TableCell className="py-4" key={cell.id}>
                                                 {flexRender(cell.column.columnDef.cell, cell.getContext())}

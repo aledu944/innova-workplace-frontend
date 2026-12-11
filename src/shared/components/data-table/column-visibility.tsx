@@ -1,15 +1,16 @@
 'use client'
 import type { Table } from '@tanstack/react-table';
+import type { DataTableFeatures } from './table-features';
 import { Button } from '../ui/button'
 import { HugeiconsIcon } from '@hugeicons/react';
 import { LayoutThreeColumnIcon } from '@hugeicons/core-free-icons';
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from '../ui/dropdown-menu';
 
-interface Props {
-    table: Table<any>;
+interface Props<TData extends object> {
+    table: Table<DataTableFeatures, TData>;
 }
 
-export const ColumnVisibility = ({ table }: Props) => {
+export const ColumnVisibility = <TData extends object>({ table }: Props<TData>) => {
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -22,13 +23,13 @@ export const ColumnVisibility = ({ table }: Props) => {
             <DropdownMenuContent>
                 {table
                     .getAllColumns()
-                    .filter((col: any) => col.getCanHide())
-                    .map((col: any) => (
+                    .filter((col) => col.getCanHide())
+                    .map((col) => (
                         <DropdownMenuCheckboxItem
                             key={col.id}
                             className="capitalize"
                             checked={col.getIsVisible()}
-                            onCheckedChange={(v: any) => col.toggleVisibility(!!v)}
+                            onCheckedChange={(v) => col.toggleVisibility(!!v)}
                         >
                             {col.columnDef.meta?.name}
                         </DropdownMenuCheckboxItem>

@@ -1,12 +1,12 @@
 "use client";
-import type { ColumnDef } from "@tanstack/react-table";
+import type { DataTableColumnDef } from "#/shared/components/data-table/table-features";
 
 import type { User } from "../../entities/user.entity";
 import { EditUserDialog } from "../user-dialogs";
 
 import { formatDate } from "@/shared/helpers";
 
-export const columns: ColumnDef<User, any>[] = [
+export const columns: DataTableColumnDef<User>[] = [
     {
         meta: { name: "Usuario" },
         header: "Usuario",

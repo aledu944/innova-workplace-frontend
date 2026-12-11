@@ -1,5 +1,5 @@
 "use client";
-import type { ColumnDef } from "@tanstack/react-table";
+import type { DataTableColumnDef } from "#/shared/components/data-table/table-features";
 
 import type { Promotion } from "../../entities/promotion.entity";
 import { usePromotionStatus } from "../../hooks/use-promotion-status";
@@ -55,7 +55,7 @@ const StatusCell = ({ promotion }: { promotion: Promotion }) => {
     );
 };
 
-export const columns: ColumnDef<Promotion, any>[] = [
+export const columns: DataTableColumnDef<Promotion>[] = [
     {
         meta: { name: "Promoción" },
         header: "Promoción",

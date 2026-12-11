@@ -1,4 +1,4 @@
-import type { ColumnDef } from "@tanstack/react-table";
+import type { DataTableColumnDef } from "#/shared/components/data-table/table-features";
 import type { Enrollment } from "../../entities/enrollment.entity";
 import { Badge } from "@/shared/components/ui/badge";
 import { Link } from "@tanstack/react-router";
@@ -6,7 +6,7 @@ import { formatDate, formatPaymentMethod } from "@/shared/helpers";
 import { DEFAULT_LIST_SEARCH } from "@/shared/constants";
 import { EnrollmentDropdownAcitons } from "./enrollment-dropdown-acitons";
 
-export const columns: ColumnDef<Enrollment, any>[] = [
+export const columns: DataTableColumnDef<Enrollment>[] = [
     {
         meta: {
             name: 'Estudiante'

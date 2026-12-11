@@ -1,12 +1,12 @@
 "use client";
-import { type ColumnDef } from "@tanstack/react-table";
+import type { DataTableColumnDef } from "#/shared/components/data-table/table-features";
 
 import type { Student } from "../../entities/student.entity";
 import { Link } from "@tanstack/react-router";
 import { formatDate } from "#/shared/helpers";
 import { DEFAULT_LIST_SEARCH } from "#/shared/constants";
 
-export const columns: ColumnDef<Student, any>[] = [
+export const columns: DataTableColumnDef<Student>[] = [
     {
         meta: {
             name: 'Nombre'

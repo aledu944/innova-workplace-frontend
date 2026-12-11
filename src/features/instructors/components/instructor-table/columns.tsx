@@ -1,5 +1,5 @@
 "use client";
-import type { ColumnDef } from "@tanstack/react-table";
+import type { DataTableColumnDef } from "#/shared/components/data-table/table-features";
 
 import type { Instructor } from "../../entities/instructor.entity";
 import { EditInstructorDialog } from "../instructor-dialogs";
@@ -7,7 +7,7 @@ import { EditInstructorDialog } from "../instructor-dialogs";
 import { Badge } from "@/shared/components/ui/badge";
 import { formatDate } from "@/shared/helpers";
 
-export const columns: ColumnDef<Instructor, any>[] = [
+export const columns: DataTableColumnDef<Instructor>[] = [
     {
         meta: { name: "Profesor" },
         header: "Profesor",
