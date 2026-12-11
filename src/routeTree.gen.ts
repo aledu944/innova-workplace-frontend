@@ -15,6 +15,7 @@ import { Route as AuthLoginRouteImport } from './routes/auth/login'
 import { Route as AdminCoursesIndexRouteImport } from './routes/admin/courses/index'
 import { Route as AdminCoursesNewRouteImport } from './routes/admin/courses/new'
 import { Route as AdminDashboardIndexRouteImport } from './routes/admin/dashboard/index'
+import { Route as AdminEmailsIndexRouteImport } from './routes/admin/emails/index'
 import { Route as AdminEnrollmentsIndexRouteImport } from './routes/admin/enrollments/index'
 import { Route as AdminInstructorsIndexRouteImport } from './routes/admin/instructors/index'
 import { Route as AdminPromotionsIndexRouteImport } from './routes/admin/promotions/index'
@@ -53,6 +54,11 @@ const AdminCoursesNewRoute = AdminCoursesNewRouteImport.update({
 const AdminDashboardIndexRoute = AdminDashboardIndexRouteImport.update({
   id: '/dashboard/',
   path: '/dashboard/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminEmailsIndexRoute = AdminEmailsIndexRouteImport.update({
+  id: '/emails/',
+  path: '/emails/',
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminEnrollmentsIndexRoute = AdminEnrollmentsIndexRouteImport.update({
@@ -109,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/admin/students/$studentId': typeof AdminStudentsStudentIdRoute
   '/admin/courses/': typeof AdminCoursesIndexRoute
   '/admin/dashboard/': typeof AdminDashboardIndexRoute
+  '/admin/emails/': typeof AdminEmailsIndexRoute
   '/admin/enrollments/': typeof AdminEnrollmentsIndexRoute
   '/admin/instructors/': typeof AdminInstructorsIndexRoute
   '/admin/promotions/': typeof AdminPromotionsIndexRoute
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/admin/students/$studentId': typeof AdminStudentsStudentIdRoute
   '/admin/courses': typeof AdminCoursesIndexRoute
   '/admin/dashboard': typeof AdminDashboardIndexRoute
+  '/admin/emails': typeof AdminEmailsIndexRoute
   '/admin/enrollments': typeof AdminEnrollmentsIndexRoute
   '/admin/instructors': typeof AdminInstructorsIndexRoute
   '/admin/promotions': typeof AdminPromotionsIndexRoute
@@ -144,6 +152,7 @@ export interface FileRoutesById {
   '/admin/students/$studentId': typeof AdminStudentsStudentIdRoute
   '/admin/courses/': typeof AdminCoursesIndexRoute
   '/admin/dashboard/': typeof AdminDashboardIndexRoute
+  '/admin/emails/': typeof AdminEmailsIndexRoute
   '/admin/enrollments/': typeof AdminEnrollmentsIndexRoute
   '/admin/instructors/': typeof AdminInstructorsIndexRoute
   '/admin/promotions/': typeof AdminPromotionsIndexRoute
@@ -163,6 +172,7 @@ export interface FileRouteTypes {
     | '/admin/students/$studentId'
     | '/admin/courses/'
     | '/admin/dashboard/'
+    | '/admin/emails/'
     | '/admin/enrollments/'
     | '/admin/instructors/'
     | '/admin/promotions/'
@@ -180,6 +190,7 @@ export interface FileRouteTypes {
     | '/admin/students/$studentId'
     | '/admin/courses'
     | '/admin/dashboard'
+    | '/admin/emails'
     | '/admin/enrollments'
     | '/admin/instructors'
     | '/admin/promotions'
@@ -197,6 +208,7 @@ export interface FileRouteTypes {
     | '/admin/students/$studentId'
     | '/admin/courses/'
     | '/admin/dashboard/'
+    | '/admin/emails/'
     | '/admin/enrollments/'
     | '/admin/instructors/'
     | '/admin/promotions/'
@@ -255,6 +267,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/admin/dashboard/'
       preLoaderRoute: typeof AdminDashboardIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/emails/': {
+      id: '/admin/emails/'
+      path: '/emails'
+      fullPath: '/admin/emails/'
+      preLoaderRoute: typeof AdminEmailsIndexRouteImport
       parentRoute: typeof AdminRouteRoute
     }
     '/admin/enrollments/': {
@@ -328,6 +347,7 @@ interface AdminRouteRouteChildren {
   AdminStudentsStudentIdRoute: typeof AdminStudentsStudentIdRoute
   AdminCoursesIndexRoute: typeof AdminCoursesIndexRoute
   AdminDashboardIndexRoute: typeof AdminDashboardIndexRoute
+  AdminEmailsIndexRoute: typeof AdminEmailsIndexRoute
   AdminEnrollmentsIndexRoute: typeof AdminEnrollmentsIndexRoute
   AdminInstructorsIndexRoute: typeof AdminInstructorsIndexRoute
   AdminPromotionsIndexRoute: typeof AdminPromotionsIndexRoute
@@ -343,6 +363,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminStudentsStudentIdRoute: AdminStudentsStudentIdRoute,
   AdminCoursesIndexRoute: AdminCoursesIndexRoute,
   AdminDashboardIndexRoute: AdminDashboardIndexRoute,
+  AdminEmailsIndexRoute: AdminEmailsIndexRoute,
   AdminEnrollmentsIndexRoute: AdminEnrollmentsIndexRoute,
   AdminInstructorsIndexRoute: AdminInstructorsIndexRoute,
   AdminPromotionsIndexRoute: AdminPromotionsIndexRoute,

@@ -4,6 +4,7 @@ import {
     GraduationCapIcon,
     LayoutDashboardIcon,
     LibraryBigIcon,
+    MailIcon,
     PresentationIcon,
     ShieldUserIcon,
     type LucideIcon,
@@ -27,6 +28,7 @@ export const SIDEBAR_MENU_OPTIONS: SidebarMenuOption[] = [
     { label: "Estudiantes", path: "/admin/students", icon: GraduationCapIcon, group: "Académico" },
     { label: "Profesores", path: "/admin/instructors", icon: PresentationIcon, group: "Académico" },
     { label: "Promociones", path: "/admin/promotions", icon: BadgePercentIcon, group: "Comercial" },
+    { label: "Correo masivo", path: "/admin/emails", icon: MailIcon, group: "Comercial" },
     { label: "Usuarios", path: "/admin/users", icon: ShieldUserIcon, group: "Administración" },
 ];
 
