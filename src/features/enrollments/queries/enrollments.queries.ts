@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 
 import type { EnrollmentFilters } from "../schema";
+import { getEnrollmentCounts } from "../server/get-enrollment-counts";
 import { getEnrollments } from "../server/get-enrollments";
 
 export const enrollmentsQueries = {
@@ -10,5 +11,11 @@ export const enrollmentsQueries = {
         queryOptions({
             queryKey: [...enrollmentsQueries.lists(), filters] as const,
             queryFn: () => getEnrollments({ data: filters }),
+        }),
+    /** Cuelga de `all`: crear una inscripción invalida también los conteos. */
+    countsByCourse: () =>
+        queryOptions({
+            queryKey: [...enrollmentsQueries.all, "counts-by-course"] as const,
+            queryFn: () => getEnrollmentCounts(),
         }),
 };

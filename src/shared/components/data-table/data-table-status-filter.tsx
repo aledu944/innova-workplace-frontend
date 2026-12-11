@@ -34,7 +34,7 @@ export const DataTableStatusFilter = () => {
             value={isActive ?? 'all'}
             onValueChange={(value) => handleChange(value as StatusValue)}
         >
-            <SelectTrigger className="w-full max-w-45">
+            <SelectTrigger className="w-full sm:w-40">
                 <SelectValue placeholder="Estado" />
             </SelectTrigger>
 

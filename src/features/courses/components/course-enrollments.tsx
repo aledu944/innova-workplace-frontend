@@ -1,20 +1,19 @@
-"use client";
-
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { ChevronLeftIcon, ChevronRightIcon, SearchIcon } from "lucide-react";
+import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon, SearchIcon, UsersIcon } from "lucide-react";
 
-import { enrollmentsQueries } from "@/features/enrollments/queries/enrollments.queries";
+import { enrollmentsQueries } from "#/features/enrollments/queries/enrollments.queries";
 
-import { Badge } from "@/shared/components/ui/badge";
-import { Button } from "@/shared/components/ui/button";
-import { Card, CardContent } from "@/shared/components/ui/card";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/shared/components/ui/input-group";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/components/ui/table";
-import { DEFAULT_LIST_SEARCH } from "@/shared/constants";
-import { formatCurrency, formatDate, formatPaymentMethod } from "@/shared/helpers";
-import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
+import { Badge } from "#/shared/components/ui/badge";
+import { Button } from "#/shared/components/ui/button";
+import { Card, CardContent } from "#/shared/components/ui/card";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "#/shared/components/ui/input-group";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "#/shared/components/ui/table";
+import { DEFAULT_LIST_SEARCH } from "#/shared/constants";
+import { formatCurrency, formatDate, formatPaymentMethod } from "#/shared/helpers";
+import { useDebouncedValue } from "#/shared/hooks/use-debounced-value";
+import { EmptyState } from "#/shared/components/empty-state";
 
 const PAGE_SIZE = 10;
 
@@ -46,20 +45,28 @@ export const CourseEnrollments = ({ courseId }: Props) => {
                             {meta ? `${meta.total} ${meta.total === 1 ? "inscrito" : "inscritos"}` : "Cargando inscritos..."}
                         </p>
                     </div>
-                    <InputGroup className="max-w-xs">
-                        <InputGroupAddon>
-                            <SearchIcon className="size-4" aria-hidden />
-                        </InputGroupAddon>
-                        <InputGroupInput
-                            value={searchInput}
-                            onChange={(event) => {
-                                setSearchInput(event.target.value);
-                                setPage(1);
-                            }}
-                            placeholder="Buscar estudiante"
-                            aria-label="Buscar estudiante inscrito"
-                        />
-                    </InputGroup>
+                    <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+                        <Button asChild variant="ghost" size="sm">
+                            <Link to="/admin/enrollments" search={{ ...DEFAULT_LIST_SEARCH, courseId }} preload="intent">
+                                Ver en Inscripciones
+                                <ArrowRightIcon className="size-4" />
+                            </Link>
+                        </Button>
+                        <InputGroup className="w-full sm:max-w-xs">
+                            <InputGroupAddon>
+                                <SearchIcon className="size-4" aria-hidden />
+                            </InputGroupAddon>
+                            <InputGroupInput
+                                value={searchInput}
+                                onChange={(event) => {
+                                    setSearchInput(event.target.value);
+                                    setPage(1);
+                                }}
+                                placeholder="Buscar estudiante"
+                                aria-label="Buscar estudiante inscrito"
+                            />
+                        </InputGroup>
+                    </div>
                 </div>
 
                 <div className="overflow-hidden rounded-md border" aria-busy={isFetching}>
@@ -97,21 +104,23 @@ export const CourseEnrollments = ({ courseId }: Props) => {
                                             </div>
                                         </TableCell>
                                         <TableCell>
-                                            <Badge className={enrollment.certificate ? "badge-success" : "badge-destructive"}>
-                                                {enrollment.certificate ? "Generado" : "No generado"}
-                                            </Badge>
+                                            {enrollment.certificate ? <Badge variant="success">Emitido</Badge> : <Badge variant="warning">Pendiente</Badge>}
                                         </TableCell>
                                         <TableCell>{formatDate(enrollment.enrolledAt)}</TableCell>
                                     </TableRow>
                                 ))
                             ) : (
                                 <TableRow>
-                                    <TableCell colSpan={4} className="py-10 text-center text-muted-foreground">
-                                        {isFetching
-                                            ? "Cargando inscritos..."
-                                            : search
-                                                ? `Ningún inscrito coincide con "${search}".`
-                                                : "Este curso aún no tiene inscritos. Crea una inscripción desde la sección Inscripciones."}
+                                    <TableCell colSpan={4} className="p-0">
+                                        {isFetching && !data ? (
+                                            <p className="py-10 text-center text-sm text-muted-foreground">Cargando inscritos...</p>
+                                        ) : (
+                                            <EmptyState
+                                                icon={UsersIcon}
+                                                title={search ? `Ningún inscrito coincide con "${search}"` : "Este curso aún no tiene inscritos"}
+                                                description={search ? undefined : "Inscribe estudiantes desde la sección Inscripciones."}
+                                            />
+                                        )}
                                     </TableCell>
                                 </TableRow>
                             )}

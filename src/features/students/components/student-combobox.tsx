@@ -6,9 +6,12 @@ interface Props {
     value: string;
     onValueChange: (studentId: string) => void;
     invalid?: boolean;
+    /** Etiqueta del valor seleccionado cuando aún no se cargó la lista (p. ej. al venir de la URL). */
+    selectedLabel?: string;
+    placeholder?: string;
 }
 
-export const StudentCombobox = ({ id, value, onValueChange, invalid }: Props) => {
+export const StudentCombobox = ({ id, value, onValueChange, invalid, selectedLabel, placeholder }: Props) => {
     const { students, isLoading, setSearch, setEnabled } = useStudentCombobox();
 
     return (
@@ -29,7 +32,8 @@ export const StudentCombobox = ({ id, value, onValueChange, invalid }: Props) =>
             onOpenChange={setEnabled}
             isLoading={isLoading}
             invalid={invalid}
-            placeholder="Busca un estudiante por nombre"
+            selectedLabel={selectedLabel}
+            placeholder={placeholder ?? "Busca un estudiante por nombre"}
             emptyText="No se encontraron estudiantes."
         />
     );

@@ -31,6 +31,7 @@ export class StudentDetailMapper {
                 id: enrollment.id,
                 enrolledAt: new Date(enrollment.enrolledAt),
                 finalPrice: Number(enrollment.finalPrice),
+                currency: enrollment.currency,
                 paymentMethod: enrollment.paymentMethod,
                 course: enrollment.course,
                 certificateId: enrollment.certificate?.id ?? null,

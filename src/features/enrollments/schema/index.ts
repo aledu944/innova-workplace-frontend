@@ -1,4 +1,5 @@
 import z from "zod";
+import { dataTableSearchSchema } from "#/shared/schemas/data-table-search.schema";
 import { listFiltersSchema } from "#/shared/schemas/list-filters.schema";
 import { PaymentMethod } from "../types/payment-methods.enum";
 
@@ -17,3 +18,11 @@ export const enrollmentFiltersSchema = listFiltersSchema.extend({
 });
 
 export type EnrollmentFilters = z.input<typeof enrollmentFiltersSchema>;
+
+/** Search params de /admin/enrollments: los de toda tabla más el filtro por curso y por estudiante. */
+export const enrollmentSearchSchema = dataTableSearchSchema.extend({
+    courseId: z.string().uuid().optional().catch(undefined),
+    studentId: z.string().uuid().optional().catch(undefined),
+});
+
+export type EnrollmentSearch = z.infer<typeof enrollmentSearchSchema>;

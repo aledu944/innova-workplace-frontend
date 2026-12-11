@@ -1,75 +1,58 @@
-// src/shared/components/data-table/data-table-search-input.tsx
+import { useEffect, useRef, useState } from "react";
+import { SearchIcon, XIcon } from "lucide-react";
 
-import { useEffect, useState, type ChangeEvent, type KeyboardEvent } from 'react';
-
-import { useDataTableSearch } from '#/shared/hooks/use-data-table-search';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { Cancel01Icon, Search01Icon } from '@hugeicons/core-free-icons';
-import { InputGroup, InputGroupAddon, InputGroupInput } from '../ui/input-group';
+import { useDataTableSearch } from "#/shared/hooks/use-data-table-search";
+import { useDebouncedValue } from "#/shared/hooks/use-debounced-value";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../ui/input-group";
 
 interface Props {
     placeholder: string;
 }
 
+/** Busca mientras se escribe (con debounce) y guarda el término en la URL. */
 export const DataTableSearchInput = ({ placeholder }: Props) => {
     const { search, setSearch } = useDataTableSearch();
-
     const [searchInput, setSearchInput] = useState(search);
+    const debounced = useDebouncedValue(searchInput.trim(), 350);
+    const lastSent = useRef(search);
 
-    // Solo sincroniza el input local con la URL; nunca navega al montar.
+    // La URL manda: si cambia desde fuera (atrás/adelante, limpiar filtros), se refleja en el input.
     useEffect(() => {
-        setSearchInput(search);
+        if (search !== lastSent.current) {
+            lastSent.current = search;
+            setSearchInput(search);
+        }
     }, [search]);
 
-    const handleInputChange = (event: ChangeEvent<HTMLInputElement>) => {
-        setSearchInput(event.target.value);
-    };
-
-    const handleSearch = () => {
-        setSearch(searchInput.trim());
-    };
-
-    const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-        if (event.key === 'Enter') {
-            handleSearch();
+    useEffect(() => {
+        if (debounced !== lastSent.current) {
+            lastSent.current = debounced;
+            setSearch(debounced);
         }
-    };
-
-    const resetSearch = () => {
-        setSearchInput('');
-        setSearch('');
-    };
+    }, [debounced, setSearch]);
 
     return (
-        <div className="relative flex w-full max-w-sm items-center">
-
-            <InputGroup>
-                <InputGroupAddon>
-                    <HugeiconsIcon
-                        icon={Search01Icon}
-                    />
-                </InputGroupAddon>
-                <InputGroupInput
-                    value={searchInput}
-                    onChange={handleInputChange}
-                    onKeyDown={handleKeyDown}
-                    className="pl-10 pr-10 shadow-none"
-                    placeholder={placeholder}
-                />
-            </InputGroup>
-
+        <InputGroup className="w-full sm:max-w-xs">
+            <InputGroupAddon>
+                <SearchIcon className="size-4" aria-hidden />
+            </InputGroupAddon>
+            <InputGroupInput
+                type="search"
+                value={searchInput}
+                onChange={(event) => setSearchInput(event.target.value)}
+                onKeyDown={(event) => {
+                    if (event.key === "Escape") setSearchInput("");
+                }}
+                placeholder={placeholder}
+                aria-label={placeholder}
+            />
             {searchInput && (
-                <button
-                    type="button"
-                    onClick={resetSearch}
-                    aria-label="Limpiar búsqueda"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
-                >
-                    <HugeiconsIcon
-                        icon={Cancel01Icon}
-                    />
-                </button>
+                <InputGroupAddon align="inline-end">
+                    <InputGroupButton size="icon-xs" onClick={() => setSearchInput("")} aria-label="Limpiar búsqueda">
+                        <XIcon className="size-3.5" />
+                    </InputGroupButton>
+                </InputGroupAddon>
             )}
-        </div>
+        </InputGroup>
     );
 };

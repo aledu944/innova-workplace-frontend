@@ -1,106 +1,89 @@
-import type { DataTableColumnDef } from "#/shared/components/data-table/table-features";
-import type { Enrollment } from "../../entities/enrollment.entity";
-import { Badge } from "@/shared/components/ui/badge";
 import { Link } from "@tanstack/react-router";
-import { formatDate, formatPaymentMethod } from "@/shared/helpers";
-import { DEFAULT_LIST_SEARCH } from "@/shared/constants";
+
+import type { DataTableColumnDef } from "#/shared/components/data-table/table-features";
+import { Badge } from "#/shared/components/ui/badge";
+import { DEFAULT_LIST_SEARCH } from "#/shared/constants";
+import { formatCurrency, formatDate, formatPaymentMethod } from "#/shared/helpers";
+import type { Enrollment } from "../../entities/enrollment.entity";
 import { EnrollmentDropdownAcitons } from "./enrollment-dropdown-acitons";
 
 export const columns: DataTableColumnDef<Enrollment>[] = [
     {
-        meta: {
-            name: 'Estudiante'
-        },
-        header: 'Estudiante',
+        id: "student",
+        meta: { name: "Estudiante" },
+        header: "Estudiante",
         cell: ({ row }) => {
-            const enrollment = row.original;
+            const { student } = row.original;
             return (
-                <div className="flex flex-col text-xs">
+                <div className="flex min-w-0 flex-col">
                     <Link
                         to="/admin/students/$studentId"
-                        params={{ studentId: enrollment.student.id }}
+                        params={{ studentId: student.id }}
                         search={DEFAULT_LIST_SEARCH}
                         preload="intent"
-                        className="text-xs font-medium hover:text-primary hover:underline"
+                        className="truncate font-medium hover:text-primary hover:underline"
                     >
-                        {enrollment.student.name} {enrollment.student.lastName}
+                        {student.name} {student.lastName}
                     </Link>
-                    <span className="text-muted-foreground">{enrollment.student.email} </span>
+                    <span className="truncate text-xs text-muted-foreground">{student.email}</span>
                 </div>
             );
-        }
+        },
     },
     {
-        meta: {
-            name: 'Curso inscrito'
-        },
-        accessorKey: "course.title",
-        header: 'Curso inscrito',
+        id: "course",
+        meta: { name: "Curso" },
+        header: "Curso",
         cell: ({ row }) => {
-            const enrollment = row.original;
-
-            return <div className="w-50 line-clamp-1 text-pretty">
-                <p className="">
-                    {enrollment.course.title}
-                </p>
-            </div>;
-        }
-    },
-    {
-        meta: {
-            name: 'Metodo de pago'
-        },
-        accessorKey: "paymentMethod",
-        header: 'Metodo de pago',
-        cell: ({ row }) => {
-            const enrollment = row.original;
-            const isSuccessfulPayment = ['CARD', 'BANK_TRANSFER', 'STRIPE', 'PAYPAL', 'MERCADOPAGO'].includes(enrollment.paymentMethod);
+            const { course } = row.original;
             return (
-                <Badge
-                    variant={'secondary'}
-                    className={isSuccessfulPayment ? 'badge-success' : 'badge-destructive'}
+                <Link
+                    to="/admin/courses/$slug"
+                    params={{ slug: course.slug }}
+                    search={DEFAULT_LIST_SEARCH}
+                    preload="intent"
+                    title={course.title}
+                    className="line-clamp-2 max-w-64 hover:text-primary hover:underline"
                 >
-                    {formatPaymentMethod(enrollment.paymentMethod)}
-                </Badge>
+                    {course.title}
+                </Link>
             );
-        }
+        },
     },
     {
-        meta: {
-            name: 'Certificado'
-        },
-        accessorKey: "certificate",
-        header: 'Certificado',
+        id: "payment",
+        meta: { name: "Pago" },
+        header: "Pago",
         cell: ({ row }) => {
             const enrollment = row.original;
             return (
-                <Badge
-                    className={enrollment.certificate ? 'badge-success' : 'badge-destructive'}
-                >
-                    {enrollment.certificate ? 'Generado' : 'No generado'}
-                </Badge>
+                <div className="flex flex-col gap-1">
+                    <span className="font-medium tabular-nums">{formatCurrency(enrollment.finalPrice, enrollment.currency)}</span>
+                    <div className="flex flex-wrap gap-1">
+                        <Badge variant="neutral">{formatPaymentMethod(enrollment.paymentMethod)}</Badge>
+                        {enrollment.promotion && <Badge variant="info">{enrollment.promotion.name}</Badge>}
+                    </div>
+                </div>
             );
-        }
+        },
     },
     {
-        meta: {
-            name: 'F. de inscripción'
-        },
-        accessorKey: "enrolledAt",
-        header: 'F. de inscripción',
-        cell: ({ row }) => {
-            const enrollment = row.original;
-            return formatDate(enrollment.enrolledAt);
-        }
+        id: "certificate",
+        meta: { name: "Certificado" },
+        header: "Certificado",
+        cell: ({ row }) =>
+            row.original.certificate ? <Badge variant="success">Emitido</Badge> : <Badge variant="warning">Pendiente</Badge>,
     },
     {
-        meta: {
-            name: 'Acciones'
-        },
+        id: "enrolledAt",
+        meta: { name: "Fecha de inscripción" },
+        header: "Inscripción",
+        cell: ({ row }) => <span className="whitespace-nowrap">{formatDate(row.original.enrolledAt)}</span>,
+    },
+    {
         id: "actions",
-        cell: ({ row }) => {
-            const enrollment = row.original;
-            return <EnrollmentDropdownAcitons enrollment={enrollment} />;
-        },
+        header: () => <span className="sr-only">Acciones</span>,
+        enableHiding: false,
+        cell: ({ row }) => <EnrollmentDropdownAcitons enrollment={row.original} />,
     },
 ];

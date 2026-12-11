@@ -7,6 +7,7 @@ export interface StudentEnrollmentResponse {
     originalPrice: string;
     discountAmount: string;
     finalPrice: string;
+    currency: "BOB" | "USD";
     paymentMethod: string;
     course: {
         title: string;

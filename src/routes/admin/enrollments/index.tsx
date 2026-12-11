@@ -1,13 +1,21 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { enrollmentsQueries } from '@/features/enrollments/queries/enrollments.queries';
-import { toListFilters } from '#/shared/schemas/list-filters.schema';
-import { useSuspenseQuery } from '@tanstack/react-query';
-import { EnrollmentsTable } from '@/features/enrollments/components/enrollment-table';
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { createFileRoute } from "@tanstack/react-router";
 
-export const Route = createFileRoute('/admin/enrollments/')({
-    component: RouteComponent,
-    loaderDeps: ({ search }) => toListFilters(search),
+import { EnrollmentsTable } from "#/features/enrollments/components/enrollment-table";
+import { enrollmentsQueries } from "#/features/enrollments/queries/enrollments.queries";
+import { enrollmentSearchSchema } from "#/features/enrollments/schema";
+import { PageHeader } from "#/shared/components/page-header";
+import { toListFilters } from "#/shared/schemas/list-filters.schema";
+
+export const Route = createFileRoute("/admin/enrollments/")({
+    validateSearch: enrollmentSearchSchema,
+    loaderDeps: ({ search }) => ({
+        ...toListFilters(search),
+        courseId: search.courseId,
+        studentId: search.studentId,
+    }),
     loader: ({ context, deps }) => context.queryClient.ensureQueryData(enrollmentsQueries.list(deps)),
+    component: RouteComponent,
 });
 
 function RouteComponent() {
@@ -16,19 +24,14 @@ function RouteComponent() {
 
     return (
         <>
-            <header className='py-6'>
-                <div className="container">
-                    <h1 className='text-3xl font-bold'>Inscripciones</h1>
-                    <p className='text-muted-foreground'>
-                        Aquí puedes gestionar las inscripciones de los estudiantes a los cursos.
-                    </p>
-                </div>
-            </header>
-
-
+            <PageHeader
+                title="Inscripciones"
+                description="Inscribe estudiantes, filtra por curso o por estudiante y emite sus certificados."
+                breadcrumbs={[{ label: "Académico" }, { label: "Inscripciones" }]}
+            />
             <section>
-                <div className="container space-y-8">
-                    <EnrollmentsTable enrollments={data.enrollments} meta={data.meta} isPending={false} />
+                <div className="container">
+                    <EnrollmentsTable enrollments={data.enrollments} meta={data.meta} />
                 </div>
             </section>
         </>

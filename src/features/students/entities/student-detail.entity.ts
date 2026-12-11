@@ -4,6 +4,7 @@ export interface StudentEnrollment {
     id: string;
     enrolledAt: Date;
     finalPrice: number;
+    currency: "BOB" | "USD";
     paymentMethod: string;
     course: {
         title: string;

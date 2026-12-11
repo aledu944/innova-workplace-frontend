@@ -9,15 +9,15 @@ const badgeVariants = cva(
     {
         variants: {
             variant: {
-                default: "bg-indigo-500/20 text-indigo-400 [a&]:hover:bg-primary/90",
-                success:
-                    "bg-emerald-500/20 text-emerald-400 focus-visible:ring-emerald-500/20 dark:bg-emerald-500/20 dark:focus-visible:ring-green-500/40 [a&]:hover:bg-green-500/90",
-                secondary:
-                    "bg-cyan-500/20 text-cyan-400 [a&]:hover:bg-cyan-500/90",
+                default: "bg-primary/15 text-primary [a&]:hover:bg-primary/25",
+                success: "bg-emerald-500/15 text-emerald-400 [a&]:hover:bg-emerald-500/25",
+                warning: "bg-amber-500/15 text-amber-400 [a&]:hover:bg-amber-500/25",
+                info: "bg-sky-500/15 text-sky-400 [a&]:hover:bg-sky-500/25",
+                neutral: "bg-muted text-muted-foreground [a&]:hover:bg-muted/80",
+                secondary: "bg-cyan-500/15 text-cyan-400 [a&]:hover:bg-cyan-500/25",
                 destructive:
-                    "bg-red-500/20 text-red-400 focus-visible:ring-red-500/20 dark:bg-red-500/20 dark:focus-visible:ring-destructive/40 [a&]:hover:bg-destructive/90",
-                outline:
-                    "border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
+                    "bg-red-500/15 text-red-400 focus-visible:ring-red-500/20 dark:focus-visible:ring-destructive/40 [a&]:hover:bg-red-500/25",
+                outline: "border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
                 ghost: "[a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
                 link: "text-primary underline-offset-4 [a&]:hover:underline",
             },
