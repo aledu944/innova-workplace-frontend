@@ -99,7 +99,7 @@ export const AsyncCombobox = <T,>({
                     showClear={showClear}
                 />
             </div>
-            <ComboboxContent className="z-[60]" container={portalContainer ?? undefined}>
+            <ComboboxContent className="z-[60] min-w-[max(var(--anchor-width),20rem)]" container={portalContainer ?? undefined}>
                 {isLoading ? (
                     <div className="p-4 text-center text-sm text-muted-foreground">Cargando...</div>
                 ) : items.length === 0 ? (

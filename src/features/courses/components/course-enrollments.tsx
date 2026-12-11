@@ -45,14 +45,14 @@ export const CourseEnrollments = ({ courseId }: Props) => {
                             {meta ? `${meta.total} ${meta.total === 1 ? "inscrito" : "inscritos"}` : "Cargando inscritos..."}
                         </p>
                     </div>
-                    <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+                    <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
                         <Button asChild variant="ghost" size="sm">
                             <Link to="/admin/enrollments" search={{ ...DEFAULT_LIST_SEARCH, courseId }} preload="intent">
                                 Ver en Inscripciones
                                 <ArrowRightIcon className="size-4" />
                             </Link>
                         </Button>
-                        <InputGroup className="w-full sm:max-w-xs">
+                        <InputGroup className="w-full sm:w-64">
                             <InputGroupAddon>
                                 <SearchIcon className="size-4" aria-hidden />
                             </InputGroupAddon>

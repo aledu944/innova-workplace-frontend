@@ -5,6 +5,7 @@ import { loginSchema } from "../schemas";
 import apiClient from "#/shared/lib/api-client";
 import { handleServerFunctionError } from "#/shared/helpers";
 import type { LoginResponse } from "../types/login-response.interface";
+import { AUTH_COOKIES, authCookieOptions } from "#/shared/constants/auth-cookies";
 
 
 
@@ -15,9 +16,8 @@ export const loginUser = createServerFn({ method: "POST" })
 
             try {
                 const { data } = await apiClient.post<LoginResponse>("/auth/login", credentials);
-                console.log(data);
-                setCookie('ICW_TOKEN', data.token);
-                setCookie('ICW_USER', JSON.stringify(data.user));
+                setCookie(AUTH_COOKIES.token, data.token, authCookieOptions());
+                setCookie(AUTH_COOKIES.user, JSON.stringify(data.user), authCookieOptions());
 
                 return {
                     data,

@@ -1,11 +1,11 @@
+import { isRedirect } from "@tanstack/react-router";
 import { isAxiosError } from "axios";
 
-
-
 export const handleServerFunctionError = (error: unknown) => {
-    if( isAxiosError(error) ) {
+    // Sesión vencida: el redirect al login lo hace el router, no se convierte en mensaje de error.
+    if (isRedirect(error)) throw error;
 
-        console.log(error.response?.data);
+    if( isAxiosError(error) ) {
 
         if (error.response?.data.message ) {
             return {

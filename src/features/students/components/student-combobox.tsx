@@ -23,10 +23,12 @@ export const StudentCombobox = ({ id, value, onValueChange, invalid, selectedLab
             getValue={(student) => student.id}
             getLabel={(student) => `${student.name} ${student.lastName}`}
             renderItem={(student) => (
-                <>
-                    {student.name} {student.lastName} -{" "}
-                    <span className="text-muted-foreground text-xs">{student.email}</span>
-                </>
+                <span className="flex min-w-0 flex-col">
+                    <span className="truncate">
+                        {student.name} {student.lastName}
+                    </span>
+                    <span className="truncate text-xs text-muted-foreground">{student.email}</span>
+                </span>
             )}
             onSearchChange={setSearch}
             onOpenChange={setEnabled}
