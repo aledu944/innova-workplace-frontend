@@ -1,3 +1,4 @@
+import { PageHeader } from "#/shared/components/page-header";
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 
@@ -17,14 +18,11 @@ function RouteComponent() {
 
     return (
         <>
-            <header className='py-6'>
-                <div className="container">
-                    <h1 className='text-3xl font-bold'>Usuarios</h1>
-                    <p className='text-muted-foreground'>
-                        Controla quién puede entrar al panel del workplace. Las contraseñas se guardan cifradas y nunca se muestran.
-                    </p>
-                </div>
-            </header>
+            <PageHeader
+                title="Usuarios"
+                description="Quién puede entrar al panel. Las contraseñas se guardan cifradas y nunca se muestran."
+                breadcrumbs={[{ label: "Administración" }, { label: "Usuarios" }]}
+            />
 
             <section>
                 <div className="container">

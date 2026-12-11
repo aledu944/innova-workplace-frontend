@@ -1,3 +1,4 @@
+import { PageHeader } from "#/shared/components/page-header";
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 
@@ -17,14 +18,11 @@ function RouteComponent() {
 
     return (
         <>
-            <header className='py-6'>
-                <div className="container">
-                    <h1 className='text-3xl font-bold'>Profesores</h1>
-                    <p className='text-muted-foreground'>
-                        Gestiona quién dicta tus cursos: registra profesores, actualiza su perfil y desactívalos sin perder su historial.
-                    </p>
-                </div>
-            </header>
+            <PageHeader
+                title="Profesores"
+                description="Registra profesores, actualiza su perfil y desactívalos sin perder su historial."
+                breadcrumbs={[{ label: "Académico" }, { label: "Profesores" }]}
+            />
 
             <section>
                 <div className="container">

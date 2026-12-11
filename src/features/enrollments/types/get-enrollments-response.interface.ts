@@ -1,4 +1,4 @@
-import type { PaginatedResponse } from "@/shared/types/pagination";
+import type { PaginatedResponse } from "#/shared/types/pagination";
 import type { EnrollmentResponse } from "./enrollment.interface";
 
 

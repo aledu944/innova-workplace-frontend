@@ -6,8 +6,8 @@ import type { Promotion } from "../entities/promotion.entity";
 import { usePromotion } from "../hooks/use-promotion";
 import { PromotionForm } from "./promotion-form";
 
-import { Button } from "@/shared/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/shared/components/ui/dialog";
+import { Button } from "#/shared/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "#/shared/components/ui/dialog";
 
 export const CreatePromotionDialog = () => {
     const { createForm, handleCreate, isCreating, isOpenModal, onOpenModalChange } = usePromotion();

@@ -1,6 +1,6 @@
-import apiClient from "@/shared/lib/api-client";
+import apiClient from "#/shared/lib/api-client";
 import { createServerFn } from "@tanstack/react-start";
-import { handleServerFunctionError } from "@/shared/helpers";
+import { handleServerFunctionError } from "#/shared/helpers";
 import { promotionStatusSchema } from "../schema";
 
 /** Interruptor manual: activar o desactivar una promoción al instante. */

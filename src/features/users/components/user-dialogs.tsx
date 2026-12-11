@@ -6,8 +6,8 @@ import type { User } from "../entities/user.entity";
 import { useUser } from "../hooks/use-user";
 import { UserForm } from "./user-form";
 
-import { Button } from "@/shared/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/shared/components/ui/dialog";
+import { Button } from "#/shared/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "#/shared/components/ui/dialog";
 
 export const CreateUserDialog = () => {
     const { createForm, handleCreate, isCreating, isOpenModal, onOpenModalChange } = useUser();

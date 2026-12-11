@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { extractYoutubeId } from "@/shared/helpers/youtube";
+import { extractYoutubeId } from "#/shared/helpers/youtube";
 
 const optionalUrl = (message: string) => z.string().url(message).or(z.literal(""));
 

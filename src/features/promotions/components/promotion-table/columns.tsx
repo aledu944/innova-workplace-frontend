@@ -5,9 +5,9 @@ import type { Promotion } from "../../entities/promotion.entity";
 import { usePromotionStatus } from "../../hooks/use-promotion-status";
 import { EditPromotionDialog } from "../promotion-dialogs";
 
-import { Badge } from "@/shared/components/ui/badge";
-import { Button } from "@/shared/components/ui/button";
-import { formatDate } from "@/shared/helpers";
+import { Badge } from "#/shared/components/ui/badge";
+import { Button } from "#/shared/components/ui/button";
+import { formatDate } from "#/shared/helpers";
 
 type Phase = { label: string; hint: string; variant: "success" | "default" | "destructive" | "outline" };
 

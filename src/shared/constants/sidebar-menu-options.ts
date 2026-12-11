@@ -1,41 +1,39 @@
-import { BookIcon, Certificate01Icon, Certificate02Icon, DashboardSquareIcon, DiscountTag01Icon, IdentityCardIcon, Users } from "@hugeicons/core-free-icons";
+import {
+    BadgePercentIcon,
+    ClipboardListIcon,
+    GraduationCapIcon,
+    LayoutDashboardIcon,
+    LibraryBigIcon,
+    PresentationIcon,
+    ShieldUserIcon,
+    type LucideIcon,
+} from "lucide-react";
 
+export interface SidebarMenuOption {
+    label: string;
+    path: string;
+    icon: LucideIcon;
+    /** Sección del menú; sin grupo va a "Otros". */
+    group?: SidebarMenuGroup;
+}
 
-export const SIDEBAR_MENU_OPTIONS = [
-    {
-        label: 'Dashboard',
-        path: '/admin/dashboard',
-        icon: DashboardSquareIcon,
-    },
-    {
-        label: 'Estudiantes',
-        path: '/admin/students',
-        icon: Certificate02Icon,
-    },
-    {
-        label: 'Profesores',
-        path: '/admin/instructors',
-        icon: IdentityCardIcon,
-    },
-    {
-        label: 'Cursos',
-        path: '/admin/courses',
-        icon: BookIcon,
-    },
-    {
-        label: 'Promociones',
-        path: '/admin/promotions',
-        icon: DiscountTag01Icon,
-    },
-    {
-        label: 'Inscripciones',
-        path: '/admin/enrollments',
-        icon: Certificate01Icon,
-    },
-    {
-        label: 'Usuarios',
-        path: '/admin/users',
-        icon: Users,
-    }
+export const SIDEBAR_MENU_GROUPS = ["General", "Académico", "Comercial", "Administración"] as const;
+export type SidebarMenuGroup = (typeof SIDEBAR_MENU_GROUPS)[number] | "Otros";
 
+export const SIDEBAR_MENU_OPTIONS: SidebarMenuOption[] = [
+    { label: "Dashboard", path: "/admin/dashboard", icon: LayoutDashboardIcon, group: "General" },
+    { label: "Cursos", path: "/admin/courses", icon: LibraryBigIcon, group: "Académico" },
+    { label: "Inscripciones", path: "/admin/enrollments", icon: ClipboardListIcon, group: "Académico" },
+    { label: "Estudiantes", path: "/admin/students", icon: GraduationCapIcon, group: "Académico" },
+    { label: "Profesores", path: "/admin/instructors", icon: PresentationIcon, group: "Académico" },
+    { label: "Promociones", path: "/admin/promotions", icon: BadgePercentIcon, group: "Comercial" },
+    { label: "Usuarios", path: "/admin/users", icon: ShieldUserIcon, group: "Administración" },
 ];
+
+/** Agrupa las opciones respetando el orden de SIDEBAR_MENU_GROUPS. */
+export const groupSidebarOptions = (options: SidebarMenuOption[]) => {
+    const order: SidebarMenuGroup[] = [...SIDEBAR_MENU_GROUPS, "Otros"];
+    return order
+        .map((group) => ({ group, options: options.filter((option) => (option.group ?? "Otros") === group) }))
+        .filter(({ options }) => options.length > 0);
+};

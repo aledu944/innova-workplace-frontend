@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { dashboardQueries } from "@/features/dashboard/queries/dashboard.queries";
+import { dashboardQueries } from "#/features/dashboard/queries/dashboard.queries";
 import { enrollmentsQueries } from "../queries/enrollments.queries";
 import { enrollmentCreateSchema } from "../schema";
 import { PaymentMethod } from "../types/payment-methods.enum";

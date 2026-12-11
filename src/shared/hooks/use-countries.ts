@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 
-import { getCountries } from "@/shared/server/get-countries";
+import { getCountries } from "#/shared/server/get-countries";
 
 export const useCountries = () => {
 

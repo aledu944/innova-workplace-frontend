@@ -1,8 +1,8 @@
 
 import { createServerFn } from "@tanstack/react-start";
 import { studentUpdateSchema } from "../schema";
-import apiClient from "@/shared/lib/api-client";
-import { handleServerFunctionError } from "@/shared/helpers";
+import apiClient from "#/shared/lib/api-client";
+import { handleServerFunctionError } from "#/shared/helpers";
 
 export const updateStudent = createServerFn({ method: "POST" })
     .validator(studentUpdateSchema)

@@ -9,11 +9,11 @@ import { CoursePriceList } from "./course-price-list";
 import { ScopePicker } from "./scope-picker";
 
 import { coursesQueries } from "#/features/courses/queries/courses.queries";
-import { Button } from "@/shared/components/ui/button";
-import { Checkbox } from "@/shared/components/ui/checkbox";
-import { Field, FieldDescription, FieldError, FieldLabel } from "@/shared/components/ui/field";
-import { Input } from "@/shared/components/ui/input";
-import { Spinner } from "@/shared/components/ui/spinner";
+import { Button } from "#/shared/components/ui/button";
+import { Checkbox } from "#/shared/components/ui/checkbox";
+import { Field, FieldDescription, FieldError, FieldLabel } from "#/shared/components/ui/field";
+import { Input } from "#/shared/components/ui/input";
+import { Spinner } from "#/shared/components/ui/spinner";
 
 interface Props {
     form: UseFormReturn<PromotionFormValues>;

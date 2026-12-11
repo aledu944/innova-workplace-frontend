@@ -3,15 +3,15 @@ import { Controller } from "react-hook-form";
 import { useEnrollment } from "../hooks/use-enrollment";
 import { PaymentMethod } from "../types/payment-methods.enum";
 
-import { StudentCombobox } from "@/features/students/components/student-combobox";
-import { CourseCombobox } from "@/features/courses/components/course-combobox";
+import { StudentCombobox } from "#/features/students/components/student-combobox";
+import { CourseCombobox } from "#/features/courses/components/course-combobox";
 
-import { Button } from "@/shared/components/ui/button";
-import { Spinner } from "@/shared/components/ui/spinner";
-import { formatPaymentMethod } from "@/shared/helpers";
-import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/shared/components/ui/dialog";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/components/ui/select";
+import { Button } from "#/shared/components/ui/button";
+import { Spinner } from "#/shared/components/ui/spinner";
+import { formatPaymentMethod } from "#/shared/helpers";
+import { Field, FieldError, FieldLabel } from "#/shared/components/ui/field";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "#/shared/components/ui/dialog";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "#/shared/components/ui/select";
 
 const PAYMENT_METHOD_OPTIONS = Object.values(PaymentMethod);
 

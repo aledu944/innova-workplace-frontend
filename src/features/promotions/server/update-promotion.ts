@@ -1,6 +1,6 @@
-import apiClient from "@/shared/lib/api-client";
+import apiClient from "#/shared/lib/api-client";
 import { createServerFn } from "@tanstack/react-start";
-import { handleServerFunctionError } from "@/shared/helpers";
+import { handleServerFunctionError } from "#/shared/helpers";
 import { promotionUpdatePayloadSchema } from "../schema";
 
 export const updatePromotion = createServerFn({ method: "POST" })

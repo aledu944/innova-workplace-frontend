@@ -5,8 +5,8 @@ import { StudentForm } from './student-form';
 import { useStudent } from '../hooks/use-student';
 import type { Student } from '../entities/student.entity';
 
-import { Button } from '@/shared/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/shared/components/ui/dialog';
+import { Button } from '#/shared/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '#/shared/components/ui/dialog';
 
 export const EditStudentDialog = ({ student }: { student: Student }) => {
     const { updateForm, handleUpdate, isUpdating, isOpenModal, onOpenModalChange } = useStudent(student);

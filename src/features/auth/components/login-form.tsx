@@ -1,12 +1,11 @@
-import { cn } from "@/shared/lib/utils";
-import { Button } from "@/shared/components/ui/button";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/shared/components/ui/field";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/shared/components/ui/card";
+import { cn } from "#/shared/lib/utils";
+import { Button } from "#/shared/components/ui/button";
+import { Field, FieldError, FieldGroup, FieldLabel } from "#/shared/components/ui/field";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "#/shared/components/ui/card";
 import { useLoginForm } from "../hooks/use-login-form";
 import { Controller } from "react-hook-form";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/shared/components/ui/input-group";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Eye, EyeOff, Mail01Icon, Password } from "@hugeicons/core-free-icons";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "#/shared/components/ui/input-group";
+import { EyeIcon, EyeOffIcon, KeyRoundIcon, MailIcon } from "lucide-react";
 
 
 
@@ -36,9 +35,7 @@ export function LoginForm() {
                                         <FieldLabel htmlFor="email">Correo electronico</FieldLabel>
                                         <InputGroup>
                                             <InputGroupAddon>
-                                                <HugeiconsIcon
-                                                    icon={Mail01Icon}
-                                                />
+                                                <MailIcon className="size-4" aria-hidden />
                                             </InputGroupAddon>
 
                                             <InputGroupInput
@@ -67,9 +64,7 @@ export function LoginForm() {
                                         <FieldLabel htmlFor="password">Password</FieldLabel>
                                         <InputGroup>
                                             <InputGroupAddon>
-                                                <HugeiconsIcon
-                                                    icon={Password}
-                                                />
+                                                <KeyRoundIcon className="size-4" aria-hidden />
                                             </InputGroupAddon>
 
                                             <InputGroupInput
@@ -83,11 +78,7 @@ export function LoginForm() {
                                             />
                                             <InputGroupAddon align="inline-end">
                                                 <button className="mr-2" type="button" onClick={togglePasswordVisibility}>
-                                                    <HugeiconsIcon
-                                                        scale={18}
-                                                        className="size-5"
-                                                        icon={showPassword ? EyeOff : Eye}
-                                                    />
+                                                    {showPassword ? <EyeOffIcon className="size-4" /> : <EyeIcon className="size-4" />}
                                                 </button>
                                             </InputGroupAddon>
                                         </InputGroup>

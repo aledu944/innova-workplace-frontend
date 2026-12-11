@@ -10,12 +10,12 @@ import "@uiw/react-markdown-preview/markdown.css";
 import type { CourseLesson } from "../entities/course-content.entity";
 import { lessonSchema, type LessonInput } from "../schema";
 
-import { Button } from "@/shared/components/ui/button";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/shared/components/ui/dialog";
-import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
-import { Input } from "@/shared/components/ui/input";
-import { Spinner } from "@/shared/components/ui/spinner";
-import { extractYoutubeId } from "@/shared/helpers/youtube";
+import { Button } from "#/shared/components/ui/button";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "#/shared/components/ui/dialog";
+import { Field, FieldError, FieldLabel } from "#/shared/components/ui/field";
+import { Input } from "#/shared/components/ui/input";
+import { Spinner } from "#/shared/components/ui/spinner";
+import { extractYoutubeId } from "#/shared/helpers/youtube";
 
 const resolver = zodResolver(lessonSchema) as Resolver<LessonInput, unknown, LessonInput>;
 

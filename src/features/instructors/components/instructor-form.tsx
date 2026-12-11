@@ -2,12 +2,12 @@ import { Controller, type UseFormReturn } from "react-hook-form";
 
 import type { InstructorInput } from "../schema";
 
-import { Button } from "@/shared/components/ui/button";
-import { Field, FieldDescription, FieldError, FieldLabel } from "@/shared/components/ui/field";
-import { Input } from "@/shared/components/ui/input";
-import { Spinner } from "@/shared/components/ui/spinner";
-import { Switch } from "@/shared/components/ui/switch";
-import { Textarea } from "@/shared/components/ui/textarea";
+import { Button } from "#/shared/components/ui/button";
+import { Field, FieldDescription, FieldError, FieldLabel } from "#/shared/components/ui/field";
+import { Input } from "#/shared/components/ui/input";
+import { Spinner } from "#/shared/components/ui/spinner";
+import { Switch } from "#/shared/components/ui/switch";
+import { Textarea } from "#/shared/components/ui/textarea";
 
 interface Props {
     form: UseFormReturn<InstructorInput>;

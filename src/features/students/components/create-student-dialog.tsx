@@ -1,8 +1,8 @@
 'use client';
 import { StudentForm } from './student-form';
 
-import { Button } from '@/shared/components/ui/button';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/shared/components/ui/dialog';
+import { Button } from '#/shared/components/ui/button';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '#/shared/components/ui/dialog';
 import { useStudent } from '../hooks/use-student';
 
 export const CreateStudentDialog = () => {

@@ -6,11 +6,11 @@ import { PlusIcon, Trash2Icon } from "lucide-react";
 
 import type { ResourcesInput } from "../schema";
 
-import { Button } from "@/shared/components/ui/button";
-import { Card, CardContent } from "@/shared/components/ui/card";
-import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
-import { Input } from "@/shared/components/ui/input";
-import { Spinner } from "@/shared/components/ui/spinner";
+import { Button } from "#/shared/components/ui/button";
+import { Card, CardContent } from "#/shared/components/ui/card";
+import { Field, FieldError, FieldLabel } from "#/shared/components/ui/field";
+import { Input } from "#/shared/components/ui/input";
+import { Spinner } from "#/shared/components/ui/spinner";
 
 interface Props {
     form: UseFormReturn<ResourcesInput, unknown, ResourcesInput>;

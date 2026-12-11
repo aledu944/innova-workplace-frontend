@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import { dashboardQueries } from "@/features/dashboard/queries/dashboard.queries";
+import { dashboardQueries } from "#/features/dashboard/queries/dashboard.queries";
 import { studentsQueries } from "../queries/students.queries";
 import type { Student } from "../entities/student.entity";
 import { createStudent } from "../server/create-student";

@@ -6,8 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { sectionSchema, type SectionInput } from "../schema";
 
-import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
-import { Input } from "@/shared/components/ui/input";
+import { Field, FieldError, FieldLabel } from "#/shared/components/ui/field";
+import { Input } from "#/shared/components/ui/input";
 
 interface Props {
     label: string;

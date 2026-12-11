@@ -1,3 +1,4 @@
+import { PageHeader } from "#/shared/components/page-header";
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 
@@ -14,14 +15,10 @@ function RouteComponent() {
 
     return (
         <>
-            <header className="py-6">
-                <div className="container">
-                    <h1 className="text-3xl font-bold">Dashboard</h1>
-                    <p className="text-muted-foreground">
-                        Cómo va la academia: estudiantes, inscripciones, ingresos y qué cursos se están pidiendo.
-                    </p>
-                </div>
-            </header>
+            <PageHeader
+                title="Dashboard"
+                description="Cómo va la academia: estudiantes, inscripciones, ingresos y qué cursos se están pidiendo."
+            />
 
             <section>
                 <div className="container">

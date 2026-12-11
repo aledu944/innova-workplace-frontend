@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { HugeiconsIcon } from '@hugeicons/react';
-import { TrendingUpDownIcon, TrendingUp } from '@hugeicons/core-free-icons';
+import { TrendingDownIcon, TrendingUpIcon } from 'lucide-react';
 
 import { cn } from '#/shared/lib/utils';
 import { studentsQueries } from '#/features/students/queries/students.queries';
@@ -40,9 +39,7 @@ export const StudentCardStats = () => {
                         <Badge
                             variant={data.isIncrease ? 'success' : 'destructive'}
                         >
-                            <HugeiconsIcon
-                                icon={data.isIncrease ? TrendingUp : TrendingUpDownIcon}
-                            />
+                            {data.isIncrease ? <TrendingUpIcon className="size-4" /> : <TrendingDownIcon className="size-4" />}
                             {data.percentage}% {data.isIncrease ? 'aumento' : 'disminución'} en el último mes
                         </Badge>
                     </CardContent>

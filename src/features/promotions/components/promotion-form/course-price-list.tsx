@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { SearchIcon } from "lucide-react";
 
-import { Input } from "@/shared/components/ui/input";
+import { Input } from "#/shared/components/ui/input";
 
 import type { Course } from "#/features/courses/entities/course.entity";
 import type { PromotionOverride } from "../../schema";

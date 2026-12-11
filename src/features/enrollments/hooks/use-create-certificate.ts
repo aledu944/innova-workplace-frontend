@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createCertificate } from "../server/create-certificate";
 import type { Enrollment } from "../entities/enrollment.entity";
-import { dashboardQueries } from "@/features/dashboard/queries/dashboard.queries";
+import { dashboardQueries } from "#/features/dashboard/queries/dashboard.queries";
 import { enrollmentsQueries } from "../queries/enrollments.queries";
 import { toast } from "sonner";
 

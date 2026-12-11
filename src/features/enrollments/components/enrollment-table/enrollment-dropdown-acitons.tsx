@@ -1,7 +1,7 @@
 import { MoreHorizontal } from 'lucide-react'
 import type { Enrollment } from '../../entities/enrollment.entity';
-import { Button } from '@/shared/components/ui/button';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/shared/components/ui/dropdown-menu';
+import { Button } from '#/shared/components/ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '#/shared/components/ui/dropdown-menu';
 import { useCreateCertificate } from '../../hooks/use-create-certificate';
 import { useDownloadCertificate } from '../../hooks/use-download-certificate';
 

@@ -1,4 +1,4 @@
-import apiClient from "@/shared/lib/api-client";
+import apiClient from "#/shared/lib/api-client";
 import { createServerFn } from "@tanstack/react-start";
 import { listFiltersSchema } from "#/shared/schemas/list-filters.schema";
 import type { GetPromotionsResponse } from "../types/promotion-response.interface";

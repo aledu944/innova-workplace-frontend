@@ -6,8 +6,8 @@ import type { Instructor } from "../entities/instructor.entity";
 import { useInstructor } from "../hooks/use-instructor";
 import { InstructorForm } from "./instructor-form";
 
-import { Button } from "@/shared/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/shared/components/ui/dialog";
+import { Button } from "#/shared/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "#/shared/components/ui/dialog";
 
 export const CreateInstructorDialog = () => {
     const { createForm, handleCreate, isCreating, isOpenModal, onOpenModalChange } = useInstructor();

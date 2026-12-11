@@ -1,4 +1,4 @@
-import { RadioGroup, RadioGroupItem } from "@/shared/components/ui/radio-group";
+import { RadioGroup, RadioGroupItem } from "#/shared/components/ui/radio-group";
 
 export type PromotionScope = "all" | "selected";
 

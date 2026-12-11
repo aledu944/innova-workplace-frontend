@@ -1,3 +1,4 @@
+import { PageHeader } from "#/shared/components/page-header";
 import { StudentCardStats } from '#/features/students/components/student-card-stats';
 import { StudentTable } from '#/features/students/components/student-table';
 import { studentsQueries } from '#/features/students/queries/students.queries';
@@ -22,14 +23,11 @@ function RouteComponent() {
 
     return (
         <>
-            <header className='py-6'>
-                <div className="container">
-                    <h1 className='text-3xl font-bold'>Estudiantes</h1>
-                    <p className='text-muted-foreground'>
-                        Aquí puedes gestionar los estudiantes registrados en la plataforma.
-                    </p>
-                </div>
-            </header>
+            <PageHeader
+                title="Estudiantes"
+                description="Estudiantes registrados en la plataforma, sus datos de contacto y sus cursos."
+                breadcrumbs={[{ label: "Académico" }, { label: "Estudiantes" }]}
+            />
 
 
             <section>

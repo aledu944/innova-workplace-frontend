@@ -6,8 +6,8 @@ import type { Course } from "../entities/course.entity";
 import { CourseForm } from "./course-form";
 import { useCourse } from "../hooks/use-course";
 
-import { Button } from "@/shared/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/shared/components/ui/dialog";
+import { Button } from "#/shared/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "#/shared/components/ui/dialog";
 
 interface Props {
     course: Course;

@@ -1,8 +1,8 @@
 "use client";
 
 import type { BaseSyntheticEvent, ReactNode } from "react";
-import { Controller, useFieldArray, type FieldArrayPath, type Path, type UseFormReturn } from "react-hook-form";
-import { ImageIcon, PlusIcon, Trash2Icon, UploadIcon } from "lucide-react";
+import { Controller, useFieldArray, useFormState, type FieldArrayPath, type Path, type UseFormReturn } from "react-hook-form";
+import { CircleAlertIcon, ImageIcon, PlusIcon, Trash2Icon, UploadIcon } from "lucide-react";
 import MDEditor from "@uiw/react-md-editor/nohighlight";
 import "@uiw/react-md-editor/markdown-editor.css";
 import "@uiw/react-markdown-preview/markdown.css";
@@ -17,15 +17,16 @@ import {
     COURSE_TYPES,
     COURSE_TYPE_LABELS,
 } from "../constants";
-import { InstructorCombobox } from "@/features/instructors/components/instructor-combobox";
+import { InstructorCombobox } from "#/features/instructors/components/instructor-combobox";
 
-import { Button } from "@/shared/components/ui/button";
-import { Input } from "@/shared/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/shared/components/ui/select";
-import { Spinner } from "@/shared/components/ui/spinner";
-import { Switch } from "@/shared/components/ui/switch";
-import { Textarea } from "@/shared/components/ui/textarea";
-import { Field, FieldError, FieldLabel } from "@/shared/components/ui/field";
+import { useRouter } from "@tanstack/react-router";
+import { Button } from "#/shared/components/ui/button";
+import { Input } from "#/shared/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "#/shared/components/ui/select";
+import { Spinner } from "#/shared/components/ui/spinner";
+import { Switch } from "#/shared/components/ui/switch";
+import { Textarea } from "#/shared/components/ui/textarea";
+import { Field, FieldError, FieldLabel } from "#/shared/components/ui/field";
 
 type CourseFormInput = CourseCreateInput | CourseUpdateInput;
 
@@ -94,9 +95,12 @@ export function CourseForm<T extends CourseFormInput>({
     });
 
     const coverImage = (form.watch("coverImage" as Path<T>) as string) || "";
+    const router = useRouter();
+    const { errors, submitCount, isDirty } = useFormState({ control: form.control });
+    const errorCount = Object.keys(errors).length;
 
     return (
-        <form onSubmit={onSubmit} className="space-y-6 pb-10">
+        <form onSubmit={onSubmit} className="space-y-6">
             <CourseFormSection title="Información principal" description="Datos visibles en el catálogo y en el detalle del curso.">
                 <div className="grid gap-5 lg:grid-cols-2">
                     <Controller
@@ -505,17 +509,33 @@ export function CourseForm<T extends CourseFormInput>({
                 </div>
             </CourseFormSection>
 
-            <div className="flex justify-end">
-                <Button type="submit" disabled={isSubmitting || isUploadingImage} className="w-full lg:w-fit">
-                    {isSubmitting ? (
-                        <>
-                            <Spinner className="size-5" />
-                            Cargando...
-                        </>
+            {/* Barra fija: guardar sin tener que bajar hasta el final de un formulario largo. */}
+            <div className="sticky bottom-0 z-10 -mx-1 flex flex-col gap-3 rounded-xl border bg-card/95 p-3 shadow-lg backdrop-blur sm:flex-row sm:items-center sm:justify-between">
+                <p className="flex items-center gap-2 text-sm" role={submitCount > 0 && errorCount > 0 ? "alert" : undefined}>
+                    {submitCount > 0 && errorCount > 0 ? (
+                        <span className="flex items-center gap-2 text-destructive">
+                            <CircleAlertIcon className="size-4 shrink-0" />
+                            Revisa {errorCount === 1 ? "el campo marcado" : `los ${errorCount} campos marcados`} antes de guardar.
+                        </span>
                     ) : (
-                        submitLabel
+                        <span className="text-muted-foreground">{isDirty ? "Tienes cambios sin guardar." : "Sin cambios pendientes."}</span>
                     )}
-                </Button>
+                </p>
+                <div className="flex gap-2">
+                    <Button type="button" variant="ghost" onClick={() => router.history.back()} disabled={isSubmitting}>
+                        Cancelar
+                    </Button>
+                    <Button type="submit" disabled={isSubmitting || isUploadingImage} className="flex-1 sm:flex-none">
+                        {isSubmitting ? (
+                            <>
+                                <Spinner className="size-4" />
+                                Guardando...
+                            </>
+                        ) : (
+                            submitLabel
+                        )}
+                    </Button>
+                </div>
             </div>
         </form>
     );

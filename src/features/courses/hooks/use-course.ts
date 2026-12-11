@@ -7,7 +7,7 @@ import { useForm, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 
-import { dashboardQueries } from "@/features/dashboard/queries/dashboard.queries";
+import { dashboardQueries } from "#/features/dashboard/queries/dashboard.queries";
 import { coursesQueries } from "../queries/courses.queries";
 import type { Course } from "../entities/course.entity";
 import { createCourse } from "../server/create-course";

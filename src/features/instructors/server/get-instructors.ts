@@ -1,4 +1,4 @@
-import apiClient from "@/shared/lib/api-client";
+import apiClient from "#/shared/lib/api-client";
 import { createServerFn } from "@tanstack/react-start";
 import { listFiltersSchema } from "#/shared/schemas/list-filters.schema";
 import type { GetInstructorsResponse } from "../types/get-instructors-response.interface";

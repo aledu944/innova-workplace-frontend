@@ -4,11 +4,11 @@ import { EyeIcon, EyeOffIcon } from "lucide-react";
 
 import type { UserFormInput } from "../schema";
 
-import { Button } from "@/shared/components/ui/button";
-import { Field, FieldDescription, FieldError, FieldLabel } from "@/shared/components/ui/field";
-import { Input } from "@/shared/components/ui/input";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/shared/components/ui/input-group";
-import { Spinner } from "@/shared/components/ui/spinner";
+import { Button } from "#/shared/components/ui/button";
+import { Field, FieldDescription, FieldError, FieldLabel } from "#/shared/components/ui/field";
+import { Input } from "#/shared/components/ui/input";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "#/shared/components/ui/input-group";
+import { Spinner } from "#/shared/components/ui/spinner";
 
 interface Props {
     form: UseFormReturn<UserFormInput>;

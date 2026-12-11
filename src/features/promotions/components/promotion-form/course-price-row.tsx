@@ -1,6 +1,6 @@
-import { Checkbox } from "@/shared/components/ui/checkbox";
-import { Input } from "@/shared/components/ui/input";
-import { formatCurrency } from "@/shared/helpers";
+import { Checkbox } from "#/shared/components/ui/checkbox";
+import { Input } from "#/shared/components/ui/input";
+import { formatCurrency } from "#/shared/helpers";
 import { cn } from "#/shared/lib/utils";
 
 import type { Course } from "#/features/courses/entities/course.entity";

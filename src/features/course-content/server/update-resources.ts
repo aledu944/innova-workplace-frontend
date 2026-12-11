@@ -1,8 +1,8 @@
-import apiClient from "@/shared/lib/api-client";
+import apiClient from "#/shared/lib/api-client";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
-import { handleServerFunctionError } from "@/shared/helpers";
+import { handleServerFunctionError } from "#/shared/helpers";
 import { resourcesSchema } from "../schema";
 
 export const updateResources = createServerFn({ method: "POST" })

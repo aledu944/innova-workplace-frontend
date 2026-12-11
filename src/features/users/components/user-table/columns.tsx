@@ -4,7 +4,7 @@ import type { DataTableColumnDef } from "#/shared/components/data-table/table-fe
 import type { User } from "../../entities/user.entity";
 import { EditUserDialog } from "../user-dialogs";
 
-import { formatDate } from "@/shared/helpers";
+import { formatDate } from "#/shared/helpers";
 
 export const columns: DataTableColumnDef<User>[] = [
     {

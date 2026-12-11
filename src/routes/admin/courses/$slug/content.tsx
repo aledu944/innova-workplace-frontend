@@ -1,11 +1,11 @@
-import { ArrowLeftIcon } from "lucide-react";
-import { Link, createFileRoute } from "@tanstack/react-router";
+import { PageHeader } from "#/shared/components/page-header";
+import { DEFAULT_LIST_SEARCH } from "#/shared/constants";
+import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
 import { CourseClassroom } from "#/features/course-content/components/course-classroom";
 import { courseContentQueries } from "#/features/course-content/queries/course-content.queries";
 import { coursesQueries } from "#/features/courses/queries/courses.queries";
-import { Button } from "#/shared/components/ui/button";
 
 export const Route = createFileRoute("/admin/courses/$slug/content")({
     loader: async ({ context, params }) => {
@@ -15,8 +15,6 @@ export const Route = createFileRoute("/admin/courses/$slug/content")({
     component: RouteComponent,
 });
 
-const coursesSearch = { page: 1, limit: 10, search: "" };
-
 function RouteComponent() {
     const { slug } = Route.useParams();
     const { data: { course } } = useSuspenseQuery(coursesQueries.detail(slug));
@@ -24,22 +22,11 @@ function RouteComponent() {
 
     return (
         <>
-            <header className="py-6">
-                <div className="container flex flex-col gap-4">
-                    <Button asChild variant="ghost" size="sm" className="w-fit">
-                        <Link to="/admin/courses" search={coursesSearch} preload="intent">
-                            <ArrowLeftIcon className="size-4" />
-                            Cursos
-                        </Link>
-                    </Button>
-                    <div>
-                        <h1 className="text-3xl font-bold">Clases</h1>
-                        <p className="text-muted-foreground">
-                            Gestiona las secciones, clases y recursos de {course.title}.
-                        </p>
-                    </div>
-                </div>
-            </header>
+            <PageHeader
+                title="Clases"
+                description={`Secciones, clases y recursos de ${course.title}.`}
+                breadcrumbs={[{ label: "Cursos", link: { to: "/admin/courses", search: DEFAULT_LIST_SEARCH } }, { label: course.title, link: { to: "/admin/courses/$slug", params: { slug: course.slug }, search: DEFAULT_LIST_SEARCH } }, { label: "Clases" }]}
+            />
 
             <section>
                 <div className="container">

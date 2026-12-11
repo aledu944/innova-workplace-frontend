@@ -1,3 +1,4 @@
+import { PageHeader } from "#/shared/components/page-header";
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 
@@ -17,14 +18,11 @@ function RouteComponent() {
 
     return (
         <>
-            <header className='py-6'>
-                <div className="container">
-                    <h1 className='text-3xl font-bold'>Promociones</h1>
-                    <p className='text-muted-foreground'>
-                        Campañas con fechas y descuento distinto para Bolivia (Bs) y el exterior (USD). Se activan y se apagan a mano.
-                    </p>
-                </div>
-            </header>
+            <PageHeader
+                title="Promociones"
+                description="Campañas con fechas y descuento distinto para Bolivia (Bs) y el exterior (USD). Se activan y se apagan a mano."
+                breadcrumbs={[{ label: "Comercial" }, { label: "Promociones" }]}
+            />
 
             <section>
                 <div className="container">

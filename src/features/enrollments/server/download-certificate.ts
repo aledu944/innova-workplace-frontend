@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import apiClient from "@/shared/lib/api-client";
-import { handleServerFunctionError } from "@/shared/helpers";
+import apiClient from "#/shared/lib/api-client";
+import { handleServerFunctionError } from "#/shared/helpers";
 
 export const downloadCertificate = createServerFn({ method: 'POST' })
     .validator((certificateId: string) => certificateId)

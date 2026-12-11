@@ -1,4 +1,4 @@
-import apiClient from "@/shared/lib/api-client";
+import apiClient from "#/shared/lib/api-client";
 import { createServerFn } from "@tanstack/react-start";
 import { courseCreateSchema } from "../schema";
 

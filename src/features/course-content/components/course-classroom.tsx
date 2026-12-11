@@ -12,9 +12,9 @@ import { LessonDialog } from "./lesson-dialog";
 import { SectionCard } from "./section-card";
 import { SectionTitleForm } from "./section-title-form";
 
-import { Button } from "@/shared/components/ui/button";
-import { Card, CardContent } from "@/shared/components/ui/card";
-import { Spinner } from "@/shared/components/ui/spinner";
+import { Button } from "#/shared/components/ui/button";
+import { Card, CardContent } from "#/shared/components/ui/card";
+import { Spinner } from "#/shared/components/ui/spinner";
 
 interface Props {
     content: CourseContent;

@@ -1,4 +1,5 @@
-import { ArrowLeftIcon } from "lucide-react";
+import { PageHeader } from "#/shared/components/page-header";
+import { DEFAULT_LIST_SEARCH } from "#/shared/constants";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 
@@ -11,8 +12,6 @@ export const Route = createFileRoute("/admin/courses/$slug/edit")({
     loader: ({ context, params }) => context.queryClient.ensureQueryData(coursesQueries.detail(params.slug)),
     component: RouteComponent,
 });
-
-const coursesSearch = { page: 1, limit: 10, search: "" };
 
 function RouteComponent() {
     const { slug } = Route.useParams();
@@ -27,27 +26,18 @@ function RouteComponent() {
 
     return (
         <>
-            <header className="py-6">
-                <div className="container flex flex-col gap-4">
-                    <Button asChild variant="ghost" size="sm" className="w-fit">
-                        <Link to="/admin/courses" search={coursesSearch} preload="intent">
-                            <ArrowLeftIcon className="size-4" />
-                            Cursos
-                        </Link>
-                    </Button>
-                    <div>
-                        <h1 className="text-3xl font-bold">Editar curso</h1>
-                        <p className="text-muted-foreground">
-                            Actualiza la información, el instructor y el contenido de {course.title}.
-                        </p>
-                    </div>
-                    <Button asChild variant="outline" size="sm" className="w-fit">
-                        <Link to="/admin/courses/$slug/content" params={{ slug: course.slug }} search={coursesSearch}>
+            <PageHeader
+                title="Editar curso"
+                description={course.title}
+                breadcrumbs={[{ label: "Cursos", link: { to: "/admin/courses", search: DEFAULT_LIST_SEARCH } }, { label: course.title, link: { to: "/admin/courses/$slug", params: { slug: course.slug }, search: DEFAULT_LIST_SEARCH } }, { label: "Editar" }]}
+                actions={
+                    <Button asChild variant="outline">
+                        <Link to="/admin/courses/$slug/content" params={{ slug: course.slug }} search={DEFAULT_LIST_SEARCH} preload="intent">
                             Gestionar clases
                         </Link>
                     </Button>
-                </div>
-            </header>
+                }
+            />
 
             <section>
                 <div className="container">

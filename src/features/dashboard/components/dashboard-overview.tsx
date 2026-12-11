@@ -4,10 +4,10 @@ import { Bar, BarChart, CartesianGrid, Cell, XAxis, YAxis } from "recharts";
 
 import type { getDashboard } from "../server/get-dashboard";
 
-import { Card, CardContent } from "@/shared/components/ui/card";
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/shared/components/ui/chart";
-import { DEFAULT_LIST_SEARCH } from "@/shared/constants";
-import { formatCurrency, formatDate, formatPaymentMethod } from "@/shared/helpers";
+import { Card, CardContent } from "#/shared/components/ui/card";
+import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "#/shared/components/ui/chart";
+import { DEFAULT_LIST_SEARCH } from "#/shared/constants";
+import { formatCurrency, formatDate, formatPaymentMethod } from "#/shared/helpers";
 
 type Dashboard = Awaited<ReturnType<typeof getDashboard>>;
 

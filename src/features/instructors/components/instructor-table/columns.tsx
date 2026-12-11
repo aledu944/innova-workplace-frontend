@@ -4,8 +4,8 @@ import type { DataTableColumnDef } from "#/shared/components/data-table/table-fe
 import type { Instructor } from "../../entities/instructor.entity";
 import { EditInstructorDialog } from "../instructor-dialogs";
 
-import { Badge } from "@/shared/components/ui/badge";
-import { formatDate } from "@/shared/helpers";
+import { Badge } from "#/shared/components/ui/badge";
+import { formatDate } from "#/shared/helpers";
 
 export const columns: DataTableColumnDef<Instructor>[] = [
     {

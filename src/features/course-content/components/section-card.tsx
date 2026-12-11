@@ -6,9 +6,9 @@ import { ArrowDownIcon, ArrowUpIcon, CheckIcon, PencilIcon, PlusIcon, Trash2Icon
 import type { CourseLesson, CourseSection } from "../entities/course-content.entity";
 import { SectionTitleForm } from "./section-title-form";
 
-import { Badge } from "@/shared/components/ui/badge";
-import { Button } from "@/shared/components/ui/button";
-import { Card, CardContent } from "@/shared/components/ui/card";
+import { Badge } from "#/shared/components/ui/badge";
+import { Button } from "#/shared/components/ui/button";
+import { Card, CardContent } from "#/shared/components/ui/card";
 
 interface Props {
     section: CourseSection;

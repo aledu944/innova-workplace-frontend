@@ -2,12 +2,12 @@ import { Controller, type UseFormReturn } from 'react-hook-form';
 
 import type { StudentUpdateInput } from '../schema';
 
-import { Input } from '@/shared/components/ui/input';
-import { Button } from '@/shared/components/ui/button';
-import { Spinner } from '@/shared/components/ui/spinner';
-import { useCountries } from '@/shared/hooks/use-countries';
-import { Field, FieldError, FieldLabel } from '@/shared/components/ui/field';
-import { Select, SelectItem, SelectTrigger, SelectValue, SelectContent } from '@/shared/components/ui/select';
+import { Input } from '#/shared/components/ui/input';
+import { Button } from '#/shared/components/ui/button';
+import { Spinner } from '#/shared/components/ui/spinner';
+import { useCountries } from '#/shared/hooks/use-countries';
+import { Field, FieldError, FieldLabel } from '#/shared/components/ui/field';
+import { Select, SelectItem, SelectTrigger, SelectValue, SelectContent } from '#/shared/components/ui/select';
 
 
 interface Props {
