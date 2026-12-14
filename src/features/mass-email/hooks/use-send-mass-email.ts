@@ -70,6 +70,11 @@ export const useSendMassEmail = () => {
                 errorMessage = error instanceof Error ? error.message : "Se perdió la conexión con el servidor";
                 break;
             }
+            // Sin resultado: la sesión venció y `useServerFn` ya está llevando al login.
+            if (!result) {
+                errorMessage = "Tu sesión expiró";
+                break;
+            }
             const { data, error } = result;
 
             if (error || !data) {
@@ -95,7 +100,7 @@ export const useSendMassEmail = () => {
 
         // Se registra incluso si se canceló o falló a medias: lo enviado, enviado está.
         if (progress.processed > 0) {
-            const { error } = await saveCampaign({
+            const saved = await saveCampaign({
                 data: {
                     subject: composition.subject,
                     template: composition.template,
@@ -106,7 +111,7 @@ export const useSendMassEmail = () => {
                     dryRun,
                 },
             });
-            if (error) toast.error(`El envío terminó, pero no se guardó en el historial: ${error}`);
+            if (saved?.error) toast.error(`El envío terminó, pero no se guardó en el historial: ${saved.error}`);
             await queryClient.invalidateQueries({ queryKey: massEmailQueries.campaigns() });
         }
 

@@ -1,6 +1,7 @@
 import apiClient from "#/shared/lib/api-client";
 import { createServerFn } from "@tanstack/react-start";
 import { courseCreateSchema } from "../schema";
+import { handleServerFunctionError } from "#/shared/helpers";
 
 export const createCourse = createServerFn({ method: "POST" })
     .validator(courseCreateSchema)
@@ -21,9 +22,6 @@ export const createCourse = createServerFn({ method: "POST" })
                 error: null,
             };
         } catch (error) {
-            return {
-                data: null,
-                error: "Error al crear el curso",
-            };
+            return handleServerFunctionError(error);
         }
     });

@@ -1,9 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
-import { deleteCookie } from "@tanstack/react-start-server";
 
-import { AUTH_COOKIES } from "#/shared/constants/auth-cookies";
+import { clearSessionCookies } from "#/shared/server/session-cookies";
 
 export const logoutUser = createServerFn({ method: "POST" }).handler(() => {
-    deleteCookie(AUTH_COOKIES.token, { path: "/" });
-    deleteCookie(AUTH_COOKIES.user, { path: "/" });
+    clearSessionCookies();
 });

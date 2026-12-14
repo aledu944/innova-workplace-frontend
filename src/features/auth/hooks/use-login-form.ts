@@ -1,7 +1,7 @@
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { useRouter } from "@tanstack/react-router";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { loginUser } from "../server/login-user";
@@ -12,6 +12,7 @@ import { useState } from "react";
 export const useLoginForm = () => {
 
     const router = useRouter();
+    const queryClient = useQueryClient();
     const [showPassword, setShowPassword] = useState(false);
 
     const togglePasswordVisibility = () => {
@@ -31,10 +32,12 @@ export const useLoginForm = () => {
         onSuccess: ({ data, error }) => {
             
             if( error && !data ) {
-                toast.error(error.message || "Error desconocido al iniciar sesión");
+                toast.error(error || "Error desconocido al iniciar sesión");
                 return;
             }
 
+            // Nada de la sesión anterior (datos o errores) debe sobrevivir al nuevo login.
+            queryClient.clear();
             toast.success("¡Inicio de sesión exitoso!");
             router.navigate({ to: '/admin/dashboard', search: { page: 1, limit: 10, search: '' } });
         }
