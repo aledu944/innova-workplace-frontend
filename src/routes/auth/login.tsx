@@ -1,4 +1,6 @@
+import Logo from '#/assets/images/logo.png';
 import { LoginForm } from '#/features/auth/components/login-form';
+import { Chevrons } from '#/shared/components/chevrons';
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
@@ -29,13 +31,22 @@ function RouteComponent() {
     }, [reason]);
 
     return (
-        <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted p-6 md:p-10">
-            <div className="flex w-full max-w-sm flex-col gap-6">
-                <a href="#" className="flex items-center gap-2 self-center font-medium">
-                    Innova Code Workplace
-                </a>
-                <LoginForm />
-            </div>
+        <div className="grid min-h-svh lg:grid-cols-[1.1fr_1fr]">
+            <aside className="relative hidden flex-col justify-between overflow-hidden border-r bg-sidebar p-12 lg:flex">
+                <Chevrons className="pointer-events-none absolute -right-24 top-1/2 h-[26rem] w-[39rem] -translate-y-1/2 text-primary/15" />
+                <img src={Logo} alt="Innova Code" className="relative h-10 w-fit" />
+                <div className="relative max-w-md space-y-3">
+                    <h1 className="text-4xl font-bold leading-tight text-balance">Todo lo que pasa en la academia, en un solo lugar.</h1>
+                    <p className="text-muted-foreground">Cursos, inscripciones, certificados y el blog de Innova Code.</p>
+                </div>
+                <p className="relative text-sm text-muted-foreground">Acceso solo para el equipo.</p>
+            </aside>
+            <main className="flex flex-col items-center justify-center gap-6 p-6 md:p-10">
+                <img src={Logo} alt="Innova Code" className="h-9 w-auto lg:hidden" />
+                <div className="w-full max-w-sm">
+                    <LoginForm />
+                </div>
+            </main>
         </div>
     );
 }

@@ -1,87 +1,65 @@
 import { Link } from "@tanstack/react-router";
 import { AwardIcon, BookOpenIcon, GraduationCapIcon, UsersIcon } from "lucide-react";
-import { Bar, BarChart, CartesianGrid, Cell, XAxis, YAxis } from "recharts";
 
 import type { getDashboard } from "../server/get-dashboard";
+import { KpiCard } from "./kpi-card";
+import { MonthlyAreaChart } from "./monthly-area-chart";
 
 import { Card, CardContent } from "#/shared/components/ui/card";
-import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "#/shared/components/ui/chart";
 import { DEFAULT_LIST_SEARCH } from "#/shared/constants";
 import { formatCurrency, formatDate, formatPaymentMethod } from "#/shared/helpers";
 
 type Dashboard = Awaited<ReturnType<typeof getDashboard>>;
 
-const chartConfig = { total: { label: "Inscripciones", color: "var(--primary)" } } satisfies ChartConfig;
-
-const monthLabel = (iso: string) =>
-    new Intl.DateTimeFormat("es-ES", { month: "short", timeZone: "UTC" }).format(new Date(iso)).replace(".", "");
-
-const Kpi = ({ icon: Icon, label, value, hint }: { icon: typeof UsersIcon; label: string; value: number; hint: string }) => (
-    <Card>
-        <CardContent className="space-y-3">
-            <div className="flex items-center justify-between">
-                <p className="text-sm font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
-                <Icon className="size-5 text-primary" aria-hidden />
-            </div>
-            <p className="text-4xl font-bold tabular-nums">{value.toLocaleString("es-ES")}</p>
-            <p className="text-sm text-muted-foreground">{hint}</p>
-        </CardContent>
-    </Card>
-);
-
 export const DashboardOverview = ({ data }: { data: Dashboard }) => {
-    const { totals, revenue, enrollmentsByMonth, recentEnrollments, topCourses } = data;
-    const chartData = enrollmentsByMonth.map((entry) => ({ ...entry, label: monthLabel(entry.month) }));
+    const { totals, revenue, revenueByMonth, enrollmentsByMonth, studentsByMonth, certificatesByMonth, recentEnrollments, topCourses } = data;
     const maxEnrollments = Math.max(...topCourses.map((course) => course.enrollments), 1);
-    const lastIndex = chartData.length - 1;
 
     return (
         <div className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <Kpi
+                <KpiCard
                     icon={UsersIcon}
                     label="Estudiantes"
-                    value={totals.students}
+                    value={totals.students.toLocaleString("es-ES")}
                     hint={totals.newStudents ? `+${totals.newStudents} en los últimos 30 días` : "Sin altas en los últimos 30 días"}
+                    trend={studentsByMonth}
                 />
-                <Kpi icon={GraduationCapIcon} label="Inscripciones" value={totals.enrollments} hint="Acumuladas en todos los cursos" />
-                <Kpi icon={BookOpenIcon} label="Cursos activos" value={totals.activeCourses} hint={`${totals.activeInstructors} profesores activos`} />
-                <Kpi icon={AwardIcon} label="Certificados" value={totals.certificates} hint="Emitidos a estudiantes" />
+                <KpiCard icon={GraduationCapIcon} label="Inscripciones" value={totals.enrollments.toLocaleString("es-ES")} hint="En todos los cursos" trend={enrollmentsByMonth} />
+                <KpiCard icon={BookOpenIcon} label="Cursos activos" value={totals.activeCourses.toLocaleString("es-ES")} hint={`${totals.activeInstructors} profesores activos`} />
+                <KpiCard icon={AwardIcon} label="Certificados" value={totals.certificates.toLocaleString("es-ES")} hint="Emitidos a estudiantes" trend={certificatesByMonth} />
             </div>
 
-            <div className="grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+            <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
                 <Card>
-                    <CardContent className="space-y-4">
+                    <CardContent className="flex flex-1 flex-col gap-4">
                         <div>
                             <h2 className="text-lg font-semibold">Inscripciones por mes</h2>
-                            <p className="text-sm text-muted-foreground">Últimos seis meses; el mes en curso va resaltado.</p>
+                            <p className="text-sm text-muted-foreground">Últimos doce meses.</p>
                         </div>
-                        <ChartContainer config={chartConfig} className="h-64 w-full">
-                            <BarChart data={chartData} margin={{ left: -16, right: 8 }}>
-                                <CartesianGrid vertical={false} strokeDasharray="3 3" />
-                                <XAxis dataKey="label" tickLine={false} axisLine={false} />
-                                <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
-                                <ChartTooltip content={<ChartTooltipContent hideLabel />} cursor={{ fillOpacity: 0.08 }} />
-                                <Bar dataKey="total" radius={[6, 6, 0, 0]}>
-                                    {chartData.map((entry, index) => (
-                                        <Cell key={entry.month} fill="var(--color-total)" fillOpacity={index === lastIndex ? 1 : 0.4} />
-                                    ))}
-                                </Bar>
-                            </BarChart>
-                        </ChartContainer>
+                        <MonthlyAreaChart data={enrollmentsByMonth} label="Inscripciones" className="min-h-72 flex-1" />
                     </CardContent>
                 </Card>
 
-                <div className="space-y-6">
+                <div className="min-w-0 space-y-6">
                     <Card>
                         <CardContent className="space-y-3">
                             <h2 className="text-lg font-semibold">Ingresos</h2>
                             {revenue.length ? (
-                                <ul className="space-y-2">
+                                <ul className="space-y-5">
                                     {revenue.map((entry) => (
-                                        <li key={entry.currency} className="flex items-baseline justify-between gap-4">
-                                            <span className="text-sm text-muted-foreground">{entry.currency}</span>
-                                            <span className="text-2xl font-bold tabular-nums">{formatCurrency(entry.total, entry.currency)}</span>
+                                        <li key={entry.currency} className="space-y-2">
+                                            <div className="flex items-baseline justify-between gap-4">
+                                                <span className="text-sm text-muted-foreground">Total en {entry.currency}</span>
+                                                <span className="font-display text-2xl font-bold tabular-nums">{formatCurrency(entry.total, entry.currency)}</span>
+                                            </div>
+                                            {/* Cada moneda en su gráfica: no comparten escala. */}
+                                            <MonthlyAreaChart
+                                                data={revenueByMonth.find((series) => series.currency === entry.currency)?.months ?? []}
+                                                label={`Ingresos en ${entry.currency} por mes`}
+                                                formatValue={(value) => formatCurrency(value, entry.currency)}
+                                                className="h-28"
+                                            />
                                         </li>
                                     ))}
                                 </ul>

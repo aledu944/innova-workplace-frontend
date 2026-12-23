@@ -1,3 +1,5 @@
+export type MonthTotal = { month: string; total: number };
+
 export interface DashboardResponse {
     totals: {
         students: number;
@@ -8,7 +10,10 @@ export interface DashboardResponse {
         certificates: number;
     };
     revenue: { currency: string; total: number }[];
-    enrollmentsByMonth: { month: string; total: number }[];
+    enrollmentsByMonth: MonthTotal[];
+    studentsByMonth: MonthTotal[];
+    certificatesByMonth: MonthTotal[];
+    revenueByMonth: { currency: string; months: MonthTotal[] }[];
     recentEnrollments: {
         id: string;
         enrolledAt: string;

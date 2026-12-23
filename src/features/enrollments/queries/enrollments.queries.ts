@@ -1,6 +1,8 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import type { EnrollmentFilters } from "../schema";
+import type { EnrollmentFilters, PriceQuoteInput } from "../schema";
+import { getPriceChanges } from "../server/get-price-changes";
+import { getPriceQuote } from "../server/get-price-quote";
 import { getEnrollmentCounts } from "../server/get-enrollment-counts";
 import { getEnrollments } from "../server/get-enrollments";
 
@@ -11,6 +13,17 @@ export const enrollmentsQueries = {
         queryOptions({
             queryKey: [...enrollmentsQueries.lists(), filters] as const,
             queryFn: () => getEnrollments({ data: filters }),
+        }),
+    quote: (params: PriceQuoteInput) =>
+        queryOptions({
+            queryKey: [...enrollmentsQueries.all, "quote", params] as const,
+            queryFn: () => getPriceQuote({ data: params }),
+            staleTime: 0,
+        }),
+    priceChanges: (enrollmentId: string) =>
+        queryOptions({
+            queryKey: [...enrollmentsQueries.all, "price-changes", enrollmentId] as const,
+            queryFn: () => getPriceChanges({ data: enrollmentId }),
         }),
     /** Cuelga de `all`: crear una inscripción invalida también los conteos. */
     countsByCourse: () =>

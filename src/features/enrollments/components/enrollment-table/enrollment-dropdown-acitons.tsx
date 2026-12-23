@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { MoreHorizontal } from 'lucide-react'
+import { EditPaymentDialog } from '../edit-payment-dialog';
 import type { Enrollment } from '../../entities/enrollment.entity';
 import { Button } from '#/shared/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '#/shared/components/ui/dropdown-menu';
@@ -11,6 +13,7 @@ interface Props {
 
 export const EnrollmentDropdownAcitons = ({ enrollment }: Props) => {
 
+    const [isEditingPayment, setIsEditingPayment] = useState(false);
     const { handleCreateCertificate, isPending } = useCreateCertificate(enrollment);
     const { handleDownloadCertificate, isPending: isDownloading } = useDownloadCertificate(enrollment);
 
@@ -18,7 +21,7 @@ export const EnrollmentDropdownAcitons = ({ enrollment }: Props) => {
         <>
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 p-0">
+                    <Button variant="ghost" size="icon" className="h-8 w-8 p-0" aria-label="Acciones de la inscripción">
                         <MoreHorizontal className="h-4 w-4" />
                     </Button>
                 </DropdownMenuTrigger>
@@ -26,6 +29,10 @@ export const EnrollmentDropdownAcitons = ({ enrollment }: Props) => {
                 <DropdownMenuContent align="end">
                     <DropdownMenuLabel>Acciones</DropdownMenuLabel>
                     <DropdownMenuSeparator />
+
+                    <DropdownMenuItem onSelect={() => setIsEditingPayment(true)}>
+                        Editar pago
+                    </DropdownMenuItem>
 
                     {
                         enrollment.certificate ? (
@@ -48,6 +55,8 @@ export const EnrollmentDropdownAcitons = ({ enrollment }: Props) => {
 
                 </DropdownMenuContent>
             </DropdownMenu>
+
+            {isEditingPayment && <EditPaymentDialog enrollment={enrollment} onClose={() => setIsEditingPayment(false)} />}
         </>
     )
 }

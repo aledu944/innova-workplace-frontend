@@ -7,6 +7,8 @@ export interface Enrollment {
     
     discountAmount: string;
     paymentMethod: string;
+    priceMode: "AUTO" | "PROMOTION" | "MANUAL";
+    priceNote: string | null;
     
     enrolledAt: Date;
     

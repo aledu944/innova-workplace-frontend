@@ -29,7 +29,7 @@ export const useCreateCertificate = (enrollment: Enrollment) => {
     })
 
     const handleCreateCertificate = async () => {
-        await mutateAsync({ data: enrollment})
+        await mutateAsync({ data: { enrollmentId: enrollment.id } })
     }
 
 

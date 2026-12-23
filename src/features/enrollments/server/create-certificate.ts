@@ -1,23 +1,24 @@
 import resend from "#/shared/lib/resend.server";
 import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
 
 import CreateCertificateEmail from "../template/create-certificate-email.template";
-import type { Enrollment } from "../entities/enrollment.entity";
 
 import apiClient from "#/shared/lib/api-client";
 import { handleServerFunctionError } from "#/shared/helpers";
 
-
 export const createCertificate = createServerFn({ method: 'POST' })
-    .validator((enrollment: Enrollment) => enrollment)
+    .validator(z.object({ enrollmentId: z.uuid("Inscripción inválida") }))
     .handler(
-        async ({data: enrollment }) => {
+        async ({ data: { enrollmentId } }) => {
             try {
-                const { data } = await apiClient.post<{ id: string; }>(`/certificates`, { enrollmentId: enrollment.id });
+                const { data } = await apiClient.post<{ id: string; studentId: string; }>(`/certificates`, { enrollmentId });
+                // El destinatario sale del backend, nunca de lo que mande el navegador.
+                const { data: student } = await apiClient.get<{ email: string; }>(`/students/${data.studentId}`);
 
                 await resend.emails.send({
                     from: 'Innova Code <certificates@mail.innova-code.dev>',
-                    to: [enrollment.student.email],
+                    to: [student.email],
                     subject: 'Certificado de finalización 🥳',
                     react: CreateCertificateEmail({ certificateId: data.id }),
                 });

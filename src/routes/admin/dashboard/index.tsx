@@ -2,6 +2,7 @@ import { PageHeader } from "#/shared/components/page-header";
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 
+import { ClaimCodesCard } from '#/features/claim-codes/components/claim-codes-card';
 import { DashboardOverview } from '#/features/dashboard/components/dashboard-overview';
 import { dashboardQueries } from '#/features/dashboard/queries/dashboard.queries';
 
@@ -21,7 +22,8 @@ function RouteComponent() {
             />
 
             <section>
-                <div className="container">
+                <div className="container space-y-6">
+                    <ClaimCodesCard />
                     <DashboardOverview data={data} />
                 </div>
             </section>

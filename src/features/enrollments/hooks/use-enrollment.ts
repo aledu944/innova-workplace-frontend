@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { dashboardQueries } from "#/features/dashboard/queries/dashboard.queries";
 import { enrollmentsQueries } from "../queries/enrollments.queries";
-import { enrollmentCreateSchema } from "../schema";
+import { enrollmentCreateSchema, type PriceChoice } from "../schema";
 import { PaymentMethod } from "../types/payment-methods.enum";
 import { createEnrollment } from "../server/create-enrollment";
 
@@ -16,6 +16,10 @@ const getDefaultEnrollmentValues = () => ({
     studentId: '',
     paymentMethod: PaymentMethod.BANK_TRANSFER,
     currency: 'BOB' as 'BOB' | 'USD',
+    priceMode: 'AUTO' as PriceChoice,
+    promotionId: '',
+    finalPrice: '',
+    priceNote: '',
 });
 
 export const useEnrollment = () => {

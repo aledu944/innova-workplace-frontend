@@ -18,10 +18,10 @@ export function LoginForm() {
             <Card>
                 <CardHeader className="text-center">
                     <CardTitle className="text-xl">
-                        Bienvenido de nuevo 👋🏻
+                        Entra a Workplace
                     </CardTitle>
                     <CardDescription>
-                        Inicia sesión en tu cuenta para continuar.
+                        Usa tu cuenta de administrador.
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -32,7 +32,7 @@ export function LoginForm() {
                                 control={loginForm.control}
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
-                                        <FieldLabel htmlFor="email">Correo electronico</FieldLabel>
+                                        <FieldLabel htmlFor="email">Correo electrónico</FieldLabel>
                                         <InputGroup>
                                             <InputGroupAddon>
                                                 <MailIcon className="size-4" aria-hidden />
@@ -41,10 +41,10 @@ export function LoginForm() {
                                             <InputGroupInput
                                                 {...field}
                                                 aria-invalid={fieldState.invalid}
-                                                autoComplete="off"
+                                                autoComplete="username"
                                                 id="email"
                                                 type="email"
-                                                placeholder="mail@example.com"
+                                                placeholder="tu@correo.com"
                                                 required
 
                                             />
@@ -61,7 +61,7 @@ export function LoginForm() {
                                 control={loginForm.control}
                                 render={({ field, fieldState }) => (
                                     <Field data-invalid={fieldState.invalid}>
-                                        <FieldLabel htmlFor="password">Password</FieldLabel>
+                                        <FieldLabel htmlFor="password">Contraseña</FieldLabel>
                                         <InputGroup>
                                             <InputGroupAddon>
                                                 <KeyRoundIcon className="size-4" aria-hidden />
@@ -70,14 +70,14 @@ export function LoginForm() {
                                             <InputGroupInput
                                                 {...field}
                                                 aria-invalid={fieldState.invalid}
-                                                autoComplete="off"
-                                                placeholder="********"
+                                                autoComplete="current-password"
+                                                placeholder="Tu contraseña"
                                                 required
                                                 id="password"
                                                 type={showPassword ? "text" : "password"}
                                             />
                                             <InputGroupAddon align="inline-end">
-                                                <button className="mr-2" type="button" onClick={togglePasswordVisibility}>
+                                                <button className="mr-2 rounded outline-none focus-visible:ring-2 focus-visible:ring-ring" type="button" onClick={togglePasswordVisibility} aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}>
                                                     {showPassword ? <EyeOffIcon className="size-4" /> : <EyeIcon className="size-4" />}
                                                 </button>
                                             </InputGroupAddon>

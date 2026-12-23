@@ -62,6 +62,9 @@ export const columns: DataTableColumnDef<Enrollment>[] = [
                     <div className="flex flex-wrap gap-1">
                         <Badge variant="neutral">{formatPaymentMethod(enrollment.paymentMethod)}</Badge>
                         {enrollment.promotion && <Badge variant="info">{enrollment.promotion.name}</Badge>}
+                        {enrollment.priceMode === "MANUAL" && (
+                            <Badge variant="warning" title={enrollment.priceNote ?? undefined}>Monto manual</Badge>
+                        )}
                     </div>
                 </div>
             );

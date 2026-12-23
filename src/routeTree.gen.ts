@@ -12,6 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
+import { Route as AdminBlogIndexRouteImport } from './routes/admin/blog/index'
+import { Route as AdminBlogPostIdRouteImport } from './routes/admin/blog/$postId'
+import { Route as AdminBlogNewRouteImport } from './routes/admin/blog/new'
 import { Route as AdminCoursesIndexRouteImport } from './routes/admin/courses/index'
 import { Route as AdminCoursesNewRouteImport } from './routes/admin/courses/new'
 import { Route as AdminDashboardIndexRouteImport } from './routes/admin/dashboard/index'
@@ -40,6 +43,21 @@ const AuthLoginRoute = AuthLoginRouteImport.update({
   id: '/auth/login',
   path: '/auth/login',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AdminBlogIndexRoute = AdminBlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminBlogPostIdRoute = AdminBlogPostIdRouteImport.update({
+  id: '/blog/$postId',
+  path: '/blog/$postId',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminBlogNewRoute = AdminBlogNewRouteImport.update({
+  id: '/blog/new',
+  path: '/blog/new',
+  getParentRoute: () => AdminRouteRoute,
 } as any)
 const AdminCoursesIndexRoute = AdminCoursesIndexRouteImport.update({
   id: '/courses/',
@@ -111,8 +129,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteRouteWithChildren
   '/auth/login': typeof AuthLoginRoute
+  '/admin/blog/$postId': typeof AdminBlogPostIdRoute
+  '/admin/blog/new': typeof AdminBlogNewRoute
   '/admin/courses/new': typeof AdminCoursesNewRoute
   '/admin/students/$studentId': typeof AdminStudentsStudentIdRoute
+  '/admin/blog/': typeof AdminBlogIndexRoute
   '/admin/courses/': typeof AdminCoursesIndexRoute
   '/admin/dashboard/': typeof AdminDashboardIndexRoute
   '/admin/emails/': typeof AdminEmailsIndexRoute
@@ -129,8 +150,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteRouteWithChildren
   '/auth/login': typeof AuthLoginRoute
+  '/admin/blog/$postId': typeof AdminBlogPostIdRoute
+  '/admin/blog/new': typeof AdminBlogNewRoute
   '/admin/courses/new': typeof AdminCoursesNewRoute
   '/admin/students/$studentId': typeof AdminStudentsStudentIdRoute
+  '/admin/blog': typeof AdminBlogIndexRoute
   '/admin/courses': typeof AdminCoursesIndexRoute
   '/admin/dashboard': typeof AdminDashboardIndexRoute
   '/admin/emails': typeof AdminEmailsIndexRoute
@@ -148,8 +172,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteRouteWithChildren
   '/auth/login': typeof AuthLoginRoute
+  '/admin/blog/$postId': typeof AdminBlogPostIdRoute
+  '/admin/blog/new': typeof AdminBlogNewRoute
   '/admin/courses/new': typeof AdminCoursesNewRoute
   '/admin/students/$studentId': typeof AdminStudentsStudentIdRoute
+  '/admin/blog/': typeof AdminBlogIndexRoute
   '/admin/courses/': typeof AdminCoursesIndexRoute
   '/admin/dashboard/': typeof AdminDashboardIndexRoute
   '/admin/emails/': typeof AdminEmailsIndexRoute
@@ -168,8 +195,11 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/auth/login'
+    | '/admin/blog/$postId'
+    | '/admin/blog/new'
     | '/admin/courses/new'
     | '/admin/students/$studentId'
+    | '/admin/blog/'
     | '/admin/courses/'
     | '/admin/dashboard/'
     | '/admin/emails/'
@@ -186,8 +216,11 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/auth/login'
+    | '/admin/blog/$postId'
+    | '/admin/blog/new'
     | '/admin/courses/new'
     | '/admin/students/$studentId'
+    | '/admin/blog'
     | '/admin/courses'
     | '/admin/dashboard'
     | '/admin/emails'
@@ -204,8 +237,11 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/auth/login'
+    | '/admin/blog/$postId'
+    | '/admin/blog/new'
     | '/admin/courses/new'
     | '/admin/students/$studentId'
+    | '/admin/blog/'
     | '/admin/courses/'
     | '/admin/dashboard/'
     | '/admin/emails/'
@@ -247,6 +283,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/auth/login'
       preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/admin/blog/': {
+      id: '/admin/blog/'
+      path: '/blog'
+      fullPath: '/admin/blog/'
+      preLoaderRoute: typeof AdminBlogIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/blog/$postId': {
+      id: '/admin/blog/$postId'
+      path: '/blog/$postId'
+      fullPath: '/admin/blog/$postId'
+      preLoaderRoute: typeof AdminBlogPostIdRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/blog/new': {
+      id: '/admin/blog/new'
+      path: '/blog/new'
+      fullPath: '/admin/blog/new'
+      preLoaderRoute: typeof AdminBlogNewRouteImport
+      parentRoute: typeof AdminRouteRoute
     }
     '/admin/courses/': {
       id: '/admin/courses/'
@@ -343,8 +400,11 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteRouteChildren {
+  AdminBlogPostIdRoute: typeof AdminBlogPostIdRoute
+  AdminBlogNewRoute: typeof AdminBlogNewRoute
   AdminCoursesNewRoute: typeof AdminCoursesNewRoute
   AdminStudentsStudentIdRoute: typeof AdminStudentsStudentIdRoute
+  AdminBlogIndexRoute: typeof AdminBlogIndexRoute
   AdminCoursesIndexRoute: typeof AdminCoursesIndexRoute
   AdminDashboardIndexRoute: typeof AdminDashboardIndexRoute
   AdminEmailsIndexRoute: typeof AdminEmailsIndexRoute
@@ -359,8 +419,11 @@ interface AdminRouteRouteChildren {
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminBlogPostIdRoute: AdminBlogPostIdRoute,
+  AdminBlogNewRoute: AdminBlogNewRoute,
   AdminCoursesNewRoute: AdminCoursesNewRoute,
   AdminStudentsStudentIdRoute: AdminStudentsStudentIdRoute,
+  AdminBlogIndexRoute: AdminBlogIndexRoute,
   AdminCoursesIndexRoute: AdminCoursesIndexRoute,
   AdminDashboardIndexRoute: AdminDashboardIndexRoute,
   AdminEmailsIndexRoute: AdminEmailsIndexRoute,

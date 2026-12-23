@@ -5,6 +5,7 @@ import {
     LayoutDashboardIcon,
     LibraryBigIcon,
     MailIcon,
+    NewspaperIcon,
     PresentationIcon,
     ShieldUserIcon,
     type LucideIcon,
@@ -18,7 +19,7 @@ export interface SidebarMenuOption {
     group?: SidebarMenuGroup;
 }
 
-export const SIDEBAR_MENU_GROUPS = ["General", "Académico", "Comercial", "Administración"] as const;
+export const SIDEBAR_MENU_GROUPS = ["General", "Académico", "Contenido", "Comercial", "Administración"] as const;
 export type SidebarMenuGroup = (typeof SIDEBAR_MENU_GROUPS)[number] | "Otros";
 
 export const SIDEBAR_MENU_OPTIONS: SidebarMenuOption[] = [
@@ -27,6 +28,7 @@ export const SIDEBAR_MENU_OPTIONS: SidebarMenuOption[] = [
     { label: "Inscripciones", path: "/admin/enrollments", icon: ClipboardListIcon, group: "Académico" },
     { label: "Estudiantes", path: "/admin/students", icon: GraduationCapIcon, group: "Académico" },
     { label: "Profesores", path: "/admin/instructors", icon: PresentationIcon, group: "Académico" },
+    { label: "Blog", path: "/admin/blog", icon: NewspaperIcon, group: "Contenido" },
     { label: "Promociones", path: "/admin/promotions", icon: BadgePercentIcon, group: "Comercial" },
     { label: "Correo masivo", path: "/admin/emails", icon: MailIcon, group: "Comercial" },
     { label: "Usuarios", path: "/admin/users", icon: ShieldUserIcon, group: "Administración" },

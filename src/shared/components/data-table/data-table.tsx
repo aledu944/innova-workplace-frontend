@@ -91,8 +91,9 @@ export function DataTable<TData extends object>({
                     className={cn("overflow-hidden rounded-lg border transition-opacity", isNavigating && "opacity-60")}
                     aria-busy={isLoading || isNavigating}
                 >
-                    <Table>
-                        <TableHeader className="bg-muted/60">
+                    {/* En móvil cada fila es una ficha: etiqueta a la izquierda, valor a la derecha. */}
+                    <Table className="max-md:block [&_tbody]:max-md:block">
+                        <TableHeader className="bg-muted/60 max-md:sr-only">
                             {table.getHeaderGroups().map((headerGroup) => (
                                 <TableRow key={headerGroup.id} className="hover:bg-transparent">
                                     {headerGroup.headers.map((header) => (
@@ -117,9 +118,13 @@ export function DataTable<TData extends object>({
                                 ))
                             ) : rows.length ? (
                                 rows.map((row) => (
-                                    <TableRow key={row.id}>
+                                    <TableRow key={row.id} className="max-md:block max-md:py-2">
                                         {row.getVisibleCells().map((cell) => (
-                                            <TableCell key={cell.id} className="px-4 py-3.5">
+                                            <TableCell
+                                                key={cell.id}
+                                                data-label={cell.column.columnDef.meta?.name}
+                                                className="px-4 py-3.5 max-md:flex max-md:items-center max-md:justify-between max-md:gap-4 max-md:py-2 max-md:text-right max-md:whitespace-normal max-md:before:shrink-0 max-md:before:text-xs max-md:before:text-muted-foreground max-md:before:content-[attr(data-label)]"
+                                            >
                                                 {flexRender(cell.column.columnDef.cell, cell.getContext())}
                                             </TableCell>
                                         ))}

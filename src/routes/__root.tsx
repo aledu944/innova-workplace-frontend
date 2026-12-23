@@ -19,12 +19,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient; }>()
             {
                 title: 'Innova Code - Workplace',
             },
+            { name: 'theme-color', content: '#6d3cf0' },
+            { name: 'robots', content: 'noindex, nofollow' },
         ],
         links: [
             {
                 rel: 'stylesheet',
                 href: appCss,
             },
+            { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+            { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+            { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+            { rel: 'manifest', href: '/manifest.json' },
         ],
     }),
     shellComponent: RootDocument,

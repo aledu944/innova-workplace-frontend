@@ -6,6 +6,8 @@ export interface EnrollmentResponse {
     finalPrice: string;
     currency: "BOB" | "USD";
     paymentMethod: string;
+    priceMode: "AUTO" | "PROMOTION" | "MANUAL";
+    priceNote: string | null;
     createdAt: Date;
     student: {
         id: string;
