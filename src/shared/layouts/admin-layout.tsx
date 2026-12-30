@@ -1,11 +1,9 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import { MenuIcon, XIcon } from "lucide-react";
+import { XIcon } from "lucide-react";
 
-import Logo from "#/assets/images/logo.png";
 import { useSidebarCollapsed } from "#/shared/hooks/use-sidebar-collapsed";
 import { cn } from "#/shared/lib/utils";
-import { CommandPalette } from "./command-palette";
 import { Sidebar } from "./sidebar";
 
 /** Barra fina arriba mientras el router resuelve loaders (cambio de página, filtros...). */
@@ -25,9 +23,10 @@ const RouteProgress = () => {
 interface Props {
     children: ReactNode;
     badges?: Record<string, number>;
+    user?: { name: string; email: string };
 }
 
-export const AdminLayout = ({ children, badges }: Props) => {
+export const AdminLayout = ({ children, badges, user }: Props) => {
     const { collapsed, toggle } = useSidebarCollapsed();
     const [mobileOpen, setMobileOpen] = useState(false);
     const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -45,7 +44,7 @@ export const AdminLayout = ({ children, badges }: Props) => {
         <div className="flex h-dvh overflow-hidden">
             <RouteProgress />
 
-            <Sidebar collapsed={collapsed} onToggleCollapsed={toggle} badges={badges} className="hidden shrink-0 lg:flex" />
+            <Sidebar collapsed={collapsed} onToggleCollapsed={toggle} badges={badges} user={user} className="hidden shrink-0 lg:flex" />
 
             {mobileOpen && (
                 <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Menú">
@@ -56,7 +55,7 @@ export const AdminLayout = ({ children, badges }: Props) => {
                         aria-label="Cerrar menú"
                     />
                     <div className="relative h-full w-fit animate-in slide-in-from-left duration-200">
-                        <Sidebar badges={badges} onNavigate={() => setMobileOpen(false)} />
+                        <Sidebar badges={badges} user={user} onNavigate={() => setMobileOpen(false)} />
                         <button
                             type="button"
                             onClick={() => setMobileOpen(false)}
@@ -69,21 +68,8 @@ export const AdminLayout = ({ children, badges }: Props) => {
                 </div>
             )}
 
-            <div className="flex min-w-0 flex-1 flex-col">
-                <header className="flex h-14 shrink-0 items-center gap-3 border-b px-4 lg:px-8">
-                    <button
-                        type="button"
-                        onClick={() => setMobileOpen(true)}
-                        className="flex size-9 items-center justify-center rounded-lg hover:bg-accent lg:hidden"
-                        aria-label="Abrir menú"
-                        aria-expanded={mobileOpen}
-                    >
-                        <MenuIcon className="size-5" />
-                    </button>
-                    <img src={Logo} alt="Innova Code" className="h-7 w-auto lg:hidden" />
-                    <CommandPalette />
-                </header>
-                <main className="flex-1 overflow-y-auto pb-10">{children}</main>
+            <div className="relative flex min-w-0 flex-1 flex-col">
+                <main className="flex-1 overflow-y-auto pt-2 pb-10">{children}</main>
             </div>
         </div>
     );

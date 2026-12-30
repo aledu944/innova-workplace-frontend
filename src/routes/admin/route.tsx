@@ -16,13 +16,14 @@ export const Route = createFileRoute("/admin")({
 function RouteComponent() {
     // Contadores del menú: salen del resumen del dashboard (misma caché).
     const { data } = useQuery(dashboardQueries.summary());
+    const { data: session } = useQuery(sessionQueries.current());
     const badges = data && {
         "/admin/students": data.totals.students,
         "/admin/enrollments": data.totals.enrollments,
     };
 
     return (
-        <AdminLayout badges={badges}>
+        <AdminLayout badges={badges} user={session}>
             <Outlet />
         </AdminLayout>
     );
