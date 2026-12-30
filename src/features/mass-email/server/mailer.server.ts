@@ -1,6 +1,6 @@
 import { render, toPlainText } from "@react-email/render";
 
-import resend from "#/shared/lib/resend.server";
+import { getResend } from "#/shared/lib/resend.server";
 
 import type { EmailContent } from "../entities/email-content.entity";
 import { MassEmailTemplate } from "../template/mass-email.template";
@@ -47,7 +47,7 @@ export const sendEmailBatch = async (emails: OutgoingEmail[], idempotencyKey: st
         return { sent: payload.length, failures: [] };
     }
 
-    const { data, error } = await resend.batch.send(payload, { batchValidation: "permissive", idempotencyKey });
+    const { data, error } = await getResend().batch.send(payload, { batchValidation: "permissive", idempotencyKey });
 
     if (error || !data) {
         const reason = error?.message ?? "Resend no respondió";
@@ -68,6 +68,6 @@ export const sendEmail = async (email: OutgoingEmail) => {
         return;
     }
 
-    const { error } = await resend.emails.send(payload);
+    const { error } = await getResend().emails.send(payload);
     if (error) throw new Error(error.message);
 };

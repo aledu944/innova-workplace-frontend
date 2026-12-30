@@ -1,3 +1,5 @@
+import type { CertificateType } from "./certificate.entity";
+
 export interface Enrollment {
     id: string;
     
@@ -32,5 +34,8 @@ export interface Enrollment {
 
     certificate: {
         id: string;
+        type: CertificateType;
+        /** Docente que firma junto al director. */
+        instructorId: string | null;
     } | null;
 }

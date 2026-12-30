@@ -4,6 +4,7 @@ import type { DataTableColumnDef } from "#/shared/components/data-table/table-fe
 import { Badge } from "#/shared/components/ui/badge";
 import { DEFAULT_LIST_SEARCH } from "#/shared/constants";
 import { formatCurrency, formatDate, formatPaymentMethod } from "#/shared/helpers";
+import { getCertificateTypeLabel } from "../../constants/certificate-types";
 import type { Enrollment } from "../../entities/enrollment.entity";
 import { EnrollmentDropdownAcitons } from "./enrollment-dropdown-acitons";
 
@@ -75,7 +76,11 @@ export const columns: DataTableColumnDef<Enrollment>[] = [
         meta: { name: "Certificado" },
         header: "Certificado",
         cell: ({ row }) =>
-            row.original.certificate ? <Badge variant="success">Emitido</Badge> : <Badge variant="warning">Pendiente</Badge>,
+            row.original.certificate ? (
+                <Badge variant={row.original.certificate.type === "APPROVAL" ? "success" : "info"}>
+                    {getCertificateTypeLabel(row.original.certificate.type)}
+                </Badge>
+            ) : <Badge variant="warning">Pendiente</Badge>,
     },
     {
         id: "enrolledAt",

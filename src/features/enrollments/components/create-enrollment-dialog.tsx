@@ -21,15 +21,17 @@ export const CreateEnrollmentDialog = () => {
             <DialogTrigger asChild>
                 <Button>+ Nueva inscripción</Button>
             </DialogTrigger>
-            <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-2xl">
-                <DialogHeader>
+            {/* Altura fija: el contenido cambia al elegir y el diálogo no debe moverse. */}
+            <DialogContent className="flex h-[min(48rem,92dvh)] flex-col gap-0 overflow-hidden p-0 sm:max-w-2xl">
+                <DialogHeader className="border-b p-6 pb-4">
                     <DialogTitle>Crear inscripción</DialogTitle>
                     <DialogDescription>
                         Inscribe a un estudiante en un curso y registra cuánto pagó y cómo.
                     </DialogDescription>
                 </DialogHeader>
                 <FormProvider {...createForm}>
-                <form onSubmit={handleCreate} className="flex flex-col gap-5">
+                <form onSubmit={handleCreate} className="flex min-h-0 flex-1 flex-col">
+                    <div className="flex flex-1 flex-col gap-5 overflow-y-auto p-6">
                     <Controller
                         name="studentId"
                         control={createForm.control}
@@ -70,7 +72,9 @@ export const CreateEnrollmentDialog = () => {
 
                     <PriceFields courseId={courseId} />
 
-                    <div className="flex justify-end">
+                    </div>
+
+                    <div className="flex justify-end border-t px-6 py-4">
                         <Button type="submit" disabled={isCreating} className="w-full lg:w-fit">
                             {isCreating ? (
                                 <>

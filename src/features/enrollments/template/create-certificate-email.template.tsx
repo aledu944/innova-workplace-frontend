@@ -1,12 +1,15 @@
+import type { CertificateType } from "../entities/certificate.entity";
 import { Html, Head,  Font, Body, Preview, Container, Img, Heading, Section, Text, Link, Hr } from "react-email";
 
 
 interface Props {
     certificateId: string;
+    type: CertificateType;
 }
 
 export const CreateCertificateEmail = ({
     certificateId,
+    type,
 }: Props) => (
     <Html lang='es'>
         <Head>
@@ -32,7 +35,7 @@ export const CreateCertificateEmail = ({
             />
         </Head>
         <Body style={main}>
-            <Preview>Log in with this magic link.</Preview>
+            <Preview>Ya puedes descargar tu certificado de Innova Code.</Preview>
             <Container style={container}>
                 <Img
                     src={`https://www.innova-code.dev/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Flogo.3179d26d.png&w=384&q=75`}
@@ -46,13 +49,13 @@ export const CreateCertificateEmail = ({
                 <Heading style={heading}>🥳 Felicitaciones!!</Heading>
                 <Section style={body}>
                     <Text style={paragraph}>
-                        Has completado el curso con éxito.
+                        {type === "APPROVAL" ? "Aprobaste el curso." : "Gracias por participar en el curso."}{" "}
                         Esperamos que hayas disfrutado el aprendizaje y
                         adquirido nuevas habilidades.
                     </Text>
 
                     <Text style={paragraph}>
-                        Ya puedes descargar tu certificado de finalización.
+                        Ya puedes descargar tu certificado de {type === "APPROVAL" ? "aprobación" : "participación"}.
                     </Text>
 
                     <Text>

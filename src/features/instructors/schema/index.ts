@@ -14,6 +14,11 @@ export const instructorUpdateSchema = instructorSchema.extend({
     id: z.string().uuid("Profesor inválido"),
 });
 
+export const signatureUpdateSchema = z.object({
+    id: z.uuid("Profesor inválido"),
+    signature: z.string().startsWith("data:image/png;base64,", "La firma debe ser una imagen PNG").nullable(),
+});
+
 /** Esquema del formulario: el id solo existe al editar y lo exige `instructorUpdateSchema` en el servidor. */
 export const instructorFormSchema = instructorSchema.extend({ id: z.string().optional() });
 

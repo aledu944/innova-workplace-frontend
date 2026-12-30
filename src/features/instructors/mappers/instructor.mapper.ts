@@ -12,6 +12,7 @@ export class InstructorMapper {
             bio: response.bio,
             specialty: response.specialty,
             isActive: response.isActive,
+            hasSignature: response.hasSignature,
             createdAt: new Date(response.createdAt),
         };
     }

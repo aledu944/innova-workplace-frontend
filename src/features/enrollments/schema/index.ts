@@ -71,3 +71,12 @@ export const enrollmentSearchSchema = dataTableSearchSchema.extend({
 });
 
 export type EnrollmentSearch = z.infer<typeof enrollmentSearchSchema>;
+
+export const certificateFormSchema = z.object({
+    type: z.enum(["APPROVAL", "PARTICIPATION"], { error: "Elige el tipo de certificado" }),
+    instructorId: z.uuid("Docente inválido").nullable(),
+});
+export const certificateCreateSchema = certificateFormSchema.extend({ enrollmentId: z.uuid("Inscripción inválida") });
+export const certificateUpdateSchema = certificateFormSchema.extend({ certificateId: z.uuid("Certificado inválido") });
+
+export type CertificateFormValues = z.output<typeof certificateFormSchema>;

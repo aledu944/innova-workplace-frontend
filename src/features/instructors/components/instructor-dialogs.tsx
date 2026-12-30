@@ -5,6 +5,7 @@ import { PencilIcon } from "lucide-react";
 import type { Instructor } from "../entities/instructor.entity";
 import { useInstructor } from "../hooks/use-instructor";
 import { InstructorForm } from "./instructor-form";
+import { SignatureField } from "./signature-field";
 
 import { Button } from "#/shared/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "#/shared/components/ui/dialog";
@@ -45,7 +46,9 @@ export const EditInstructorDialog = ({ instructor }: { instructor: Instructor })
                         {instructor.name} {instructor.lastName}
                     </DialogDescription>
                 </DialogHeader>
-                <InstructorForm form={updateForm} onSubmit={handleUpdate} isSubmitting={isUpdating} submitLabel="Guardar cambios" />
+                <InstructorForm form={updateForm} onSubmit={handleUpdate} isSubmitting={isUpdating} submitLabel="Guardar cambios">
+                    <SignatureField instructor={instructor} />
+                </InstructorForm>
             </DialogContent>
         </Dialog>
     );

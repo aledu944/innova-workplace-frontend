@@ -60,12 +60,11 @@ export const useEnrollment = () => {
             ]);
             setIsOpenModal(false);
         },
+        onError: () => toast.error("No se pudo crear la inscripción. Vuelve a intentar."),
     })
 
     // ========== HANDLERS ==========
-    const handleCreate = createForm.handleSubmit(async (data) => {
-        await createMutation.mutateAsync({ data });
-    });
+    const handleCreate = createForm.handleSubmit((data) => createMutation.mutate({ data }));
 
     return {
         createForm,

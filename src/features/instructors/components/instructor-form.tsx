@@ -14,9 +14,11 @@ interface Props {
     onSubmit: (e?: React.BaseSyntheticEvent) => void;
     isSubmitting?: boolean;
     submitLabel?: string;
+    /** Campos que se guardan aparte del formulario. */
+    children?: React.ReactNode;
 }
 
-export const InstructorForm = ({ form, onSubmit, isSubmitting = false, submitLabel = "Guardar" }: Props) => (
+export const InstructorForm = ({ form, onSubmit, isSubmitting = false, submitLabel = "Guardar", children }: Props) => (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
         <div className="grid gap-5 sm:grid-cols-2">
             <Controller
@@ -110,6 +112,8 @@ export const InstructorForm = ({ form, onSubmit, isSubmitting = false, submitLab
                 </Field>
             )}
         />
+
+        {children}
 
         <div className="flex justify-end">
             <Button type="submit" disabled={isSubmitting} className="w-full sm:w-fit">

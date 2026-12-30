@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { MoreHorizontal } from 'lucide-react'
+import { CertificateDialog } from '../certificate-dialog';
 import { EditPaymentDialog } from '../edit-payment-dialog';
 import type { Enrollment } from '../../entities/enrollment.entity';
 import { Button } from '#/shared/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '#/shared/components/ui/dropdown-menu';
-import { useCreateCertificate } from '../../hooks/use-create-certificate';
 import { useDownloadCertificate } from '../../hooks/use-download-certificate';
 
 interface Props {
@@ -14,7 +14,7 @@ interface Props {
 export const EnrollmentDropdownAcitons = ({ enrollment }: Props) => {
 
     const [isEditingPayment, setIsEditingPayment] = useState(false);
-    const { handleCreateCertificate, isPending } = useCreateCertificate(enrollment);
+    const [isCertificateOpen, setIsCertificateOpen] = useState(false);
     const { handleDownloadCertificate, isPending: isDownloading } = useDownloadCertificate(enrollment);
 
     return (
@@ -45,9 +45,12 @@ export const EnrollmentDropdownAcitons = ({ enrollment }: Props) => {
                                 <DropdownMenuItem onClick={handleDownloadCertificate} disabled={isDownloading}>
                                     Descargar certificado
                                 </DropdownMenuItem>
+                                <DropdownMenuItem onSelect={() => setIsCertificateOpen(true)}>
+                                    Editar certificado
+                                </DropdownMenuItem>
                             </>
                         ) : (
-                            <DropdownMenuItem onClick={handleCreateCertificate} disabled={isPending}>
+                            <DropdownMenuItem onSelect={() => setIsCertificateOpen(true)}>
                                 Generar certificado
                             </DropdownMenuItem>
                         )
@@ -56,6 +59,7 @@ export const EnrollmentDropdownAcitons = ({ enrollment }: Props) => {
                 </DropdownMenuContent>
             </DropdownMenu>
 
+            {isCertificateOpen && <CertificateDialog enrollment={enrollment} onClose={() => setIsCertificateOpen(false)} />}
             {isEditingPayment && <EditPaymentDialog enrollment={enrollment} onClose={() => setIsEditingPayment(false)} />}
         </>
     )

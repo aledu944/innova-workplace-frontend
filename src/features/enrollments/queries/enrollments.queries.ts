@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 
 import type { EnrollmentFilters, PriceQuoteInput } from "../schema";
+import { getCertificateSigners } from "../server/get-certificate-signers";
 import { getPriceChanges } from "../server/get-price-changes";
 import { getPriceQuote } from "../server/get-price-quote";
 import { getEnrollmentCounts } from "../server/get-enrollment-counts";
@@ -24,6 +25,13 @@ export const enrollmentsQueries = {
         queryOptions({
             queryKey: [...enrollmentsQueries.all, "price-changes", enrollmentId] as const,
             queryFn: () => getPriceChanges({ data: enrollmentId }),
+        }),
+    certificateSigners: (enrollmentId: string) =>
+        queryOptions({
+            queryKey: [...enrollmentsQueries.all, "certificate-signers", enrollmentId] as const,
+            queryFn: () => getCertificateSigners({ data: enrollmentId }),
+            // La firma se carga en Profesores: al volver debe verse al instante.
+            staleTime: 0,
         }),
     /** Cuelga de `all`: crear una inscripción invalida también los conteos. */
     countsByCourse: () =>

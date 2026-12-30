@@ -30,6 +30,8 @@ export class EnrollmentMapper {
             },
             certificate: response.certificate ? {
                 id: response.certificate.id,
+                type: response.certificate.type,
+                instructorId: response.certificate.instructorId,
             } : null,
         }
     }

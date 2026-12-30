@@ -7,5 +7,6 @@ export interface Instructor {
     bio: string | null;
     specialty: string | null;
     isActive: boolean;
+    hasSignature: boolean;
     createdAt: Date;
 }

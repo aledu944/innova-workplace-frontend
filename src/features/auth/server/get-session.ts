@@ -12,10 +12,13 @@ export const getSession = createServerFn({ method: "GET" }).handler(async () => 
         throw redirect({ to: "/auth/login" });
     }
 
+    let user = readUser(getCookie(AUTH_COOKIES.user));
+
     try {
         // El backend valida el token y devuelve uno renovado: la sesión se extiende con el uso.
         const { data } = await apiClient.get<CheckStatusResponse>("/auth/check-status");
         setSessionCookies(data.token, data.user);
+        user = data.user;
     } catch (error) {
         // 401: el interceptor ya borró las cookies y armó el redirect.
         if (isRedirect(error)) throw error;
@@ -23,6 +26,14 @@ export const getSession = createServerFn({ method: "GET" }).handler(async () => 
         console.error("[sesión] no se pudo validar el token", error);
     }
 
-    // El token es httpOnly y no debe llegar al cliente.
-    return { authenticated: true };
+    // El token es httpOnly y no debe llegar al cliente: solo lo que muestra el menú.
+    return { authenticated: true, name: user?.name ?? "", email: user?.email ?? "" };
 });
+
+const readUser = (cookie: string | undefined): { name?: string; email?: string } | undefined => {
+    try {
+        return cookie ? JSON.parse(cookie) : undefined;
+    } catch {
+        return undefined;
+    }
+};

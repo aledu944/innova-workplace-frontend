@@ -25,7 +25,7 @@ export function LoginForm() {
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <form onSubmit={onSubmit} noValidate>
+                    <form method="post" onSubmit={onSubmit} noValidate>
                         <FieldGroup>
                             <Controller
                                 name="email"

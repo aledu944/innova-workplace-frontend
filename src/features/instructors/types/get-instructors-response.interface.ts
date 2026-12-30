@@ -9,6 +9,7 @@ export interface InstructorResponse {
     bio: string | null;
     specialty: string | null;
     isActive: boolean;
+    hasSignature: boolean;
     createdAt: string | Date;
 }
 

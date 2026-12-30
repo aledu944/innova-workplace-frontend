@@ -48,7 +48,8 @@ export const useInstructor = (instructor?: Instructor) => {
     });
 
     useEffect(() => {
-        if (instructor) updateForm.reset(toUpdateInput(instructor));
+        // Guardar la firma refresca al profesor: lo que se esté editando no debe perderse.
+        if (instructor) updateForm.reset(toUpdateInput(instructor), { keepDirtyValues: true });
     }, [instructor, updateForm]);
 
     const revalidate = () => queryClient.invalidateQueries({ queryKey: instructorsQueries.all });

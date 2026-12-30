@@ -1,3 +1,5 @@
+import type { CertificateType } from "../entities/certificate.entity";
+
 export interface EnrollmentResponse {
     id: string;
     enrolledAt: Date;
@@ -26,5 +28,8 @@ export interface EnrollmentResponse {
     } | null;
     certificate: {
         id: string;
+        type: CertificateType;
+        /** Docente que firma junto al director. */
+        instructorId: string | null;
     } | null;
 }
